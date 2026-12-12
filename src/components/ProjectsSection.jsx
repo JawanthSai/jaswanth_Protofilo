@@ -9,7 +9,6 @@ import {
   Globe,
   Laugh,
   Layers,
-  Lock,
   Music,
   Sparkles,
   Trophy,
@@ -70,51 +69,31 @@ const PROJECT_ACCENT_STYLES = {
  */
 function ProjectVisualBanner({ project }) {
   const style = PROJECT_ACCENT_STYLES[project.accent] || PROJECT_ACCENT_STYLES.cyan;
-  const { BadgeIcon, CornerIcon } = style;
+  const { BadgeIcon } = style;
 
   return (
-    <div className={`relative h-48 overflow-hidden rounded-2xl border ${style.border} bg-[#060B1A]`}>
+    <div className={`relative aspect-video overflow-hidden rounded-2xl border ${style.border} bg-[#060B1A]`}>
       <img
         src={project.image}
         alt={project.title}
         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
       />
+      {/* Subtle bottom edge vignette only so the artwork stays crystal clear */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(4,8,20,0.45) 0%, rgba(4,8,20,0.18) 45%, rgba(4,8,20,0.88) 100%)',
+            'linear-gradient(180deg, rgba(4,8,20,0.18) 0%, rgba(4,8,20,0) 40%, rgba(4,8,20,0.55) 100%)',
         }}
       />
 
-      <div className="absolute inset-0 flex flex-col justify-between p-4">
-        <div className="flex items-center justify-between">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] backdrop-blur-md ${style.badge}`}
-          >
-            <BadgeIcon className="h-3 w-3" />
-            {style.badgeText}
-          </span>
-          <span
-            className={`flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-[#040814]/75 backdrop-blur-md ${style.iconColor}`}
-          >
-            <CornerIcon className="h-4 w-4" />
-          </span>
-        </div>
-
-        {/* Pipeline Pill Strip */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {project.architectureNodes.map((node, i) => (
-            <span
-              key={node}
-              className="rounded-lg border border-white/15 bg-[#040814]/80 px-2 py-1 font-mono text-[10px] text-slate-200 backdrop-blur-md"
-            >
-              <span className={style.iconColor}>0{i + 1}.</span> {node}
-            </span>
-          ))}
-        </div>
-      </div>
+      <span
+        className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] backdrop-blur-md ${style.badge}`}
+      >
+        <BadgeIcon className="h-3 w-3" />
+        {style.badgeText}
+      </span>
     </div>
   );
 }
