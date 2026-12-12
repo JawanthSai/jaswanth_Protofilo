@@ -37,7 +37,7 @@ export const PROFILE = {
     { name: 'English', level: 'Full Professional Proficiency' },
     { name: 'Telugu', level: 'Native / Bilingual Proficiency' },
   ],
-  hobbies: ['Sports', 'Memes', 'Music'],
+  hobbies: ['Memes', 'Movies', 'Sports'],
 };
 
 export const SKILL_CATEGORIES = [
@@ -133,6 +133,7 @@ export const PROJECTS = [
     category: 'Live Freelance Production Project',
     period: 'Freelance Delivery',
     accent: 'cyan',
+    image: '/images/project-freelance.jpg',
     liveUrl: 'https://flutter-9a127.web.app/login',
     summary:
       'Live client-facing web application featuring a dedicated authentication portal, responsive layout architecture, and clean full-stack workflow integration.',
@@ -150,25 +151,81 @@ export const PROJECTS = [
     architectureNodes: ['Client Browser', 'Auth & Login Gate', 'Application Core UI', 'Backend & Database'],
   },
   {
-    id: 'e-automate-design',
-    title: 'E-Automate Technical Design System',
-    category: 'Award-Winning Engineering Design',
-    period: '1st Place — Design Competition',
+    id: 'cosmetic-recommendation',
+    title: 'Cosmetic Product Recommendation System',
+    category: 'Personalization & Recommendation Engine',
+    period: 'Academic Engineering Project',
     accent: 'violet',
+    image: '/images/project-cosmetic.jpg',
     summary:
-      'First-place winning entry in the E-Automate Design Competition, combining structured system architecture, analytical problem-solving, and clean API & database-first engineering principles.',
+      'Smart recommendation system matching consumers with suitable cosmetic products based on skin type, concerns, and ingredient/attribute similarity scoring.',
     highlights: [
-      'Awarded First Place in the E-Automate Design Competition for technical innovation and system clarity.',
-      'Designed modular component workflows backed by clean relational data modeling and API contracts.',
-      'Demonstrated strong analytical thinking, rapid prototyping, and clear technical presentation.',
+      'Matched appropriate cosmetic products to users using skin type, concerns, and personal preferences.',
+      'Computed similarity scores between user preference vectors and product attributes for tailored ranking.',
+      'Tested, evaluated, and refined scoring accuracy to improve personalized product recommendations.',
     ],
-    techStack: ['C#', 'Java', 'SQL', 'PostgreSQL', 'Swagger API Docs'],
+    techStack: ['Similarity Scoring', 'Data Modeling', 'SQL', 'Attribute Matching', 'Evaluation'],
     metrics: [
-      { label: 'Recognition', value: '1st Place Winner' },
-      { label: 'Focus', value: 'System Design & APIs' },
-      { label: 'Database', value: 'SQL & PostgreSQL' },
+      { label: 'Approach', value: 'Similarity Matching' },
+      { label: 'Inputs', value: 'Skin Type & Goals' },
+      { label: 'Output', value: 'Ranked Matches' },
     ],
-    architectureNodes: ['Problem Analysis', 'System Blueprint', 'API Contract (Swagger)', 'Relational Schema'],
+    architectureNodes: ['User Skin Profile', 'Attribute Mapping', 'Similarity Engine', 'Ranked Products'],
+  },
+  {
+    id: 'music-recommendation',
+    title: 'Music Recommendation System',
+    category: 'Personalized Playlist & Track Matching',
+    period: 'Recommendation Project',
+    accent: 'blue',
+    image: '/images/project-music.jpg',
+    summary:
+      'Personalized music discovery engine that recommends tracks and playlists by matching listener mood, genre affinity, and audio feature similarity.',
+    highlights: [
+      'Built preference-based track matching using mood, artist affinity, and genre similarity attributes.',
+      'Structured clean filtering and ranking logic to surface relevant next-track recommendations.',
+      'Designed a sleek listener-friendly workflow focused on fast discovery and seamless playback curation.',
+    ],
+    techStack: ['Similarity Logic', 'React / JS', 'SQL / PostgreSQL', 'REST APIs', 'Ranking Engine'],
+    metrics: [
+      { label: 'Domain', value: 'Music Discovery' },
+      { label: 'Matching', value: 'Mood & Genre' },
+      { label: 'Output', value: 'Curated Playlists' },
+    ],
+    architectureNodes: ['Listener Profile', 'Mood & Genre Tags', 'Similarity Scorer', 'Curated Playlist'],
+  },
+];
+
+export const INTEREST_ITEMS = [
+  {
+    id: 'memes',
+    title: 'Memes',
+    subtitle: 'Debugging Fuel & Tech Humor',
+    badge: 'Daily Sanity',
+    image: '/images/interest-memes.jpg',
+    description:
+      'Because every 2-hour bug hunt deserves a top-tier developer meme once the build finally goes green.',
+    accent: 'cyan',
+  },
+  {
+    id: 'movies',
+    title: 'Movies',
+    subtitle: 'Big Fan of Jr. NTR • Cinema & Thrillers',
+    badge: 'Jr. NTR Fan',
+    image: '/images/interest-movies.jpg',
+    description:
+      'Big fan of Jr. NTR! Always up for gripping action, sci-fi worlds, and powerhouse storytelling on the big screen.',
+    accent: 'violet',
+  },
+  {
+    id: 'sports',
+    title: 'Sports',
+    subtitle: 'Cricket Finals Winner & Team Play',
+    badge: 'Field Energy',
+    image: '/images/interest-sports.jpg',
+    description:
+      'College cricket tournament champion — bringing clutch focus, discipline, and team spirit from the pitch to engineering.',
+    accent: 'emerald',
   },
 ];
 

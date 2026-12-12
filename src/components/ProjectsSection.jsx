@@ -2,102 +2,117 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
-  Award,
   CheckCircle2,
+  Clapperboard,
   ExternalLink,
+  Flame,
   Globe,
+  Laugh,
   Layers,
   Lock,
-  Server,
+  Music,
+  Sparkles,
+  Trophy,
   X,
 } from 'lucide-react';
-import { PROJECTS } from '../data/portfolioData';
+import { INTEREST_ITEMS, PROJECTS } from '../data/portfolioData';
+
+const INTEREST_ICONS = {
+  memes: Laugh,
+  movies: Clapperboard,
+  sports: Trophy,
+};
+
+const PROJECT_ACCENT_STYLES = {
+  cyan: {
+    border: 'border-cyan-400/25',
+    cardHover:
+      'border-cyan-400/20 hover:border-cyan-400/50 hover:shadow-[0_24px_60px_-20px_rgba(6,182,212,0.35)]',
+    badge: 'border-emerald-400/40 text-emerald-200',
+    iconColor: 'text-cyan-300',
+    categoryText: 'text-cyan-300',
+    checkColor: 'text-cyan-400',
+    btn: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25',
+    badgeText: 'Live Freelance Deployment',
+    BadgeIcon: Globe,
+    CornerIcon: Lock,
+  },
+  violet: {
+    border: 'border-violet-400/25',
+    cardHover:
+      'border-violet-400/20 hover:border-violet-400/50 hover:shadow-[0_24px_60px_-20px_rgba(139,92,246,0.35)]',
+    badge: 'border-violet-400/40 text-violet-200',
+    iconColor: 'text-violet-300',
+    categoryText: 'text-violet-300',
+    checkColor: 'text-violet-400',
+    btn: 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25',
+    badgeText: 'Cosmetic Recommendation',
+    BadgeIcon: Sparkles,
+    CornerIcon: Sparkles,
+  },
+  blue: {
+    border: 'border-blue-400/25',
+    cardHover:
+      'border-blue-400/20 hover:border-blue-400/50 hover:shadow-[0_24px_60px_-20px_rgba(59,130,246,0.35)]',
+    badge: 'border-blue-400/40 text-blue-200',
+    iconColor: 'text-blue-300',
+    categoryText: 'text-blue-300',
+    checkColor: 'text-blue-400',
+    btn: 'border-blue-400/35 bg-blue-500/15 text-blue-200 hover:bg-blue-500/25',
+    badgeText: 'Music Recommendation',
+    BadgeIcon: Music,
+    CornerIcon: Music,
+  },
+};
 
 /**
- * Distinct bespoke architectural visual banner per project card.
+ * Rich visual preview banner per project card featuring bespoke generated artwork + architectural overlay.
  */
 function ProjectVisualBanner({ project }) {
-  const isFreelance = project.id === 'freelance-web-portal';
-
-  if (isFreelance) {
-    return (
-      <div className="relative h-48 overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#071529] via-[#0B1F3A] to-[#081022] p-5">
-        <div className="bg-tech-grid absolute inset-0 opacity-35" />
-        <div
-          aria-hidden="true"
-          className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-cyan-500/20 blur-2xl"
-        />
-
-        <div className="relative flex h-full flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] text-emerald-200">
-              <Globe className="h-3 w-3" />
-              Live Freelance Deployment
-            </span>
-            <Lock className="h-4 w-4 text-cyan-300/75" />
-          </div>
-
-          {/* Full-Stack Auth & Flow Diagram */}
-          <div className="flex items-center justify-between gap-2 pt-2">
-            {project.architectureNodes.map((node, i) => (
-              <div key={node} className="flex flex-1 items-center gap-1.5">
-                <div className="w-full rounded-xl border border-cyan-300/25 bg-slate-950/75 px-2 py-2.5 text-center backdrop-blur-sm">
-                  <span className="block font-mono text-[9px] text-cyan-400">0{i + 1}</span>
-                  <span className="mt-0.5 block text-[10px] font-medium leading-tight text-slate-200">
-                    {node}
-                  </span>
-                </div>
-                {i < project.architectureNodes.length - 1 && (
-                  <span className="hidden text-cyan-400/60 sm:inline">&rarr;</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const style = PROJECT_ACCENT_STYLES[project.accent] || PROJECT_ACCENT_STYLES.cyan;
+  const { BadgeIcon, CornerIcon } = style;
 
   return (
-    <div className="relative h-48 overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-[#130C2A] via-[#171238] to-[#0A0D20] p-5">
-      <div className="bg-micro-dots absolute inset-0 opacity-40" />
+    <div className={`relative h-48 overflow-hidden rounded-2xl border ${style.border} bg-[#060B1A]`}>
+      <img
+        src={project.image}
+        alt={project.title}
+        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+      />
       <div
         aria-hidden="true"
-        className="absolute -left-8 -bottom-8 h-36 w-36 rounded-full bg-violet-500/25 blur-2xl"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(4,8,20,0.45) 0%, rgba(4,8,20,0.18) 45%, rgba(4,8,20,0.88) 100%)',
+        }}
       />
 
-      <div className="relative flex h-full flex-col justify-between">
+      <div className="absolute inset-0 flex flex-col justify-between p-4">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-500/15 px-2.5 py-1 font-mono text-[10px] text-violet-200">
-            <Award className="h-3 w-3" />
-            1st Place Technical Design
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] backdrop-blur-md ${style.badge}`}
+          >
+            <BadgeIcon className="h-3 w-3" />
+            {style.badgeText}
           </span>
-          <Server className="h-4 w-4 text-violet-300/75" />
+          <span
+            className={`flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-[#040814]/75 backdrop-blur-md ${style.iconColor}`}
+          >
+            <CornerIcon className="h-4 w-4" />
+          </span>
         </div>
 
-        {/* Full Stack System Blueprint Visual */}
-        <div className="grid grid-cols-3 gap-2 pt-2">
-          <div className="rounded-xl border border-violet-300/20 bg-slate-950/65 p-2.5 backdrop-blur-sm">
-            <p className="font-mono text-[9px] text-violet-300">LOGIC</p>
-            <p className="mt-1 text-[11px] font-semibold text-white">C# &amp; Java Core</p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400" />
-            </div>
-          </div>
-          <div className="rounded-xl border border-violet-300/20 bg-slate-950/65 p-2.5 backdrop-blur-sm">
-            <p className="font-mono text-[9px] text-cyan-300">CONTRACTS</p>
-            <p className="mt-1 text-[11px] font-semibold text-white">Swagger APIs</p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-11/12 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400" />
-            </div>
-          </div>
-          <div className="rounded-xl border border-violet-300/20 bg-slate-950/65 p-2.5 backdrop-blur-sm">
-            <p className="font-mono text-[9px] text-emerald-300">STORAGE</p>
-            <p className="mt-1 text-[11px] font-semibold text-white">PostgreSQL</p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-5/6 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" />
-            </div>
-          </div>
+        {/* Pipeline Pill Strip */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {project.architectureNodes.map((node, i) => (
+            <span
+              key={node}
+              className="rounded-lg border border-white/15 bg-[#040814]/80 px-2 py-1 font-mono text-[10px] text-slate-200 backdrop-blur-md"
+            >
+              <span className={style.iconColor}>0{i + 1}.</span> {node}
+            </span>
+          ))}
         </div>
       </div>
     </div>
@@ -134,7 +149,7 @@ export default function ProjectsSection({ reducedMotion }) {
         >
           <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-violet-400">
             <Layers className="h-3.5 w-3.5" />
-            03 / Featured Projects
+            03 / Featured Projects &amp; Interests
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Live Freelance Work &amp;{' '}
@@ -143,36 +158,30 @@ export default function ProjectsSection({ reducedMotion }) {
             </span>
           </h2>
           <p className="mt-2 text-sm text-slate-400 sm:text-base">
-            Real-world web applications and competition-winning technical architecture built with
-            clean full-stack principles.
+            Live freelance web development, personalized recommendation engines, and the interests
+            that keep creativity sharp outside work.
           </p>
         </motion.div>
 
         {/* Visually Distinct Project Cards */}
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-7 lg:grid-cols-3">
           {PROJECTS.map((project, idx) => {
-            const isCyan = project.accent === 'cyan';
+            const style = PROJECT_ACCENT_STYLES[project.accent] || PROJECT_ACCENT_STYLES.cyan;
             return (
               <motion.article
                 key={project.id}
                 initial={reducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: idx * 0.12 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-slate-900/55 p-6 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
-                  isCyan
-                    ? 'border-cyan-400/20 hover:border-cyan-400/50 hover:shadow-[0_24px_60px_-20px_rgba(6,182,212,0.35)]'
-                    : 'border-violet-400/20 hover:border-violet-400/50 hover:shadow-[0_24px_60px_-20px_rgba(139,92,246,0.35)]'
-                }`}
+                transition={{ duration: 0.55, delay: idx * 0.1 }}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-slate-900/55 p-5 backdrop-blur-xl transition-all duration-300 sm:p-6 ${style.cardHover}`}
               >
                 <div>
                   <ProjectVisualBanner project={project} />
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-[11px] font-medium uppercase tracking-wider ${
-                        isCyan ? 'text-cyan-300' : 'text-violet-300'
-                      }`}
+                      className={`font-mono text-[10px] font-medium uppercase tracking-wider ${style.categoryText}`}
                     >
                       {project.category}
                     </span>
@@ -181,40 +190,38 @@ export default function ProjectsSection({ reducedMotion }) {
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-display text-2xl font-bold text-white transition group-hover:text-cyan-100">
+                  <h3 className="mt-2 font-display text-xl font-bold text-white transition group-hover:text-cyan-100">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
                     {project.summary}
                   </p>
 
                   {/* Metrics Row */}
-                  <div className="mt-5 grid grid-cols-3 gap-2.5">
+                  <div className="mt-4 grid grid-cols-3 gap-2">
                     {project.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2"
+                        className="rounded-xl border border-white/10 bg-slate-950/50 px-2.5 py-2"
                       >
                         <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">
                           {m.label}
                         </p>
-                        <p className="mt-0.5 text-xs font-semibold text-slate-100">{m.value}</p>
+                        <p className="mt-0.5 text-[11px] font-semibold text-slate-100">{m.value}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Key Contributions */}
-                  <ul className="mt-5 space-y-2">
+                  <ul className="mt-4 space-y-2">
                     {project.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-300"
                       >
                         <CheckCircle2
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            isCyan ? 'text-cyan-400' : 'text-violet-400'
-                          }`}
+                          className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${style.checkColor}`}
                         />
                         <span>{item}</span>
                       </li>
@@ -223,49 +230,105 @@ export default function ProjectsSection({ reducedMotion }) {
                 </div>
 
                 {/* Tech Stack & Actions */}
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-slate-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_16px_-3px_rgba(6,182,212,0.6)] transition hover:scale-[1.03]"
-                        >
-                          <span>Live App</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                          isCyan
-                            ? 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25'
-                            : 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25'
-                        }`}
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] text-slate-200"
                       >
-                        <span>Architecture</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_16px_-3px_rgba(6,182,212,0.6)] transition hover:scale-[1.03]"
+                      >
+                        <span>Live App</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${style.btn}`}
+                    >
+                      <span>Architecture</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </div>
               </motion.article>
             );
           })}
+        </div>
+
+        {/* Interests Showcase: Memes, Movies & Sports */}
+        <div className="mt-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+                <Flame className="h-3.5 w-3.5" />
+                Beyond Code • Interests
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                Memes, Movies &amp;{' '}
+                <span className="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
+                  Sports
+                </span>
+              </h3>
+            </div>
+            <p className="max-w-md text-xs text-slate-400 sm:text-sm">
+              What keeps the energy high after shipping code — tech humor, great cinema, and
+              competitive cricket.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {INTEREST_ITEMS.map((item, idx) => {
+              const Icon = INTEREST_ICONS[item.id] || Flame;
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="glass-panel group overflow-hidden rounded-3xl transition duration-300 hover:border-cyan-400/40"
+                >
+                  <div className="relative h-44 overflow-hidden bg-slate-950">
+                    <img
+                      src={item.image}
+                      alt={`${item.title} — ${item.subtitle}`}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090F22] via-transparent to-[#040814]/40"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] text-cyan-200 backdrop-blur-md">
+                      <Icon className="h-3 w-3" />
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <div className="p-5">
+                    <h4 className="font-display text-xl font-bold text-white">{item.title}</h4>
+                    <p className="mt-0.5 font-mono text-[11px] text-violet-300">{item.subtitle}</p>
+                    <p className="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
