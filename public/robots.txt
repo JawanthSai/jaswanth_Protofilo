@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaswanth-sai-portfolio.web.app/sitemap.xml
