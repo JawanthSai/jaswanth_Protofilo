@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-navy: #040814;
+    --bg-charcoal: #0a0f1c;
+    --bg-slate-deep: #070b16;
+    --bg-indigo-deep: #060919;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-violet: #8b5cf6;
+  }
+
+  html {
+    background-color: var(--bg-navy);
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #040814;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.45));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.7), rgba(139, 92, 246, 0.7));
+  }
+}
+
+/* ==============================
+   Gradient Mesh & Ambient Orbs
+   ============================== */
+@keyframes meshFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-4%, 3%, 0) scale(0.97);
+  }
+}
+
+@keyframes meshFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes pulseAura {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lightTrailX {
+  0% {
+    transform: translateX(-30%) translateZ(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(130%) translateZ(0);
+    opacity: 0;
+  }
+}
+
+@keyframes lightTrailY {
+  0% {
+    transform: translateY(-30%) translateZ(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(130%) translateZ(0);
+    opacity: 0;
+  }
+}
+
+@keyframes cubeRotate3D {
+  0% {
+    transform: rotateX(22deg) rotateY(0deg) rotateZ(8deg);
+  }
+  50% {
+    transform: rotateX(38deg) rotateY(180deg) rotateZ(16deg);
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(360deg) rotateZ(8deg);
+  }
+}
+
+@keyframes ringOrbit3D {
+  0% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+.animate-mesh-slow {
+  animation: meshFloatSlow 18s ease-in-out infinite;
+}
+
+.animate-mesh-reverse {
+  animation: meshFloatReverse 22s ease-in-out infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 36s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-trail-x {
+  animation: lightTrailX 9s linear infinite;
+}
+
+.animate-trail-y {
+  animation: lightTrailY 11s linear infinite;
+}
+
+/* ==============================
+   3D Geometric CSS Primitives
+   ============================== */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.cube-3d {
+  width: 68px;
+  height: 68px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeRotate3D 20s linear infinite;
+}
+
+.cube-3d-sm {
+  width: 42px;
+  height: 42px;
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(139, 92, 246, 0.06));
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.08);
+}
+
+.cube-3d:not(.cube-3d-sm) .cube-front  { transform: rotateY(0deg) translateZ(34px); }
+.cube-3d:not(.cube-3d-sm) .cube-back   { transform: rotateY(180deg) translateZ(34px); }
+.cube-3d:not(.cube-3d-sm) .cube-right  { transform: rotateY(90deg) translateZ(34px); }
+.cube-3d:not(.cube-3d-sm) .cube-left   { transform: rotateY(-90deg) translateZ(34px); }
+.cube-3d:not(.cube-3d-sm) .cube-top    { transform: rotateX(90deg) translateZ(34px); }
+.cube-3d:not(.cube-3d-sm) .cube-bottom { transform: rotateX(-90deg) translateZ(34px); }
+
+.cube-3d-sm .cube-front  { transform: rotateY(0deg) translateZ(21px); }
+.cube-3d-sm .cube-back   { transform: rotateY(180deg) translateZ(21px); }
+.cube-3d-sm .cube-right  { transform: rotateY(90deg) translateZ(21px); }
+.cube-3d-sm .cube-left   { transform: rotateY(-90deg) translateZ(21px); }
+.cube-3d-sm .cube-top    { transform: rotateX(90deg) translateZ(21px); }
+.cube-3d-sm .cube-bottom { transform: rotateX(-90deg) translateZ(21px); }
+
+.orbit-ring-3d {
+  transform-style: preserve-3d;
+  animation: ringOrbit3D 22s linear infinite;
+}
+
+/* ==============================
+   Background Patterns & Glass
+   ============================== */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-micro-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.bg-diagonal-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.03) 0px,
+    rgba(56, 189, 248, 0.03) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.68), rgba(10, 15, 30, 0.48));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 20px 50px -20px rgba(2, 6, 23, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-pill {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 8px 24px -10px rgba(2, 6, 23, 0.6);
+}
+
+.text-gradient-futuristic {
+  background: linear-gradient(115deg, #f8fafc 10%, #38bdf8 48%, #818cf8 78%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==============================
+   Reduced Motion Accessibility
+   ============================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mesh-slow,
+  .animate-mesh-reverse,
+  .animate-pulse-aura,
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-float-gentle,
+  .animate-trail-x,
+  .animate-trail-y,
+  .cube-3d,
+  .orbit-ring-3D,
+  .orbit-ring-3d {
+    animation: none !important;
+  }
+}
+
+.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
