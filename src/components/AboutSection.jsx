@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
+import { Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export default function AboutSection({ reducedMotion }) {
@@ -80,21 +80,6 @@ export default function AboutSection({ reducedMotion }) {
                       CSE &apos;25
                     </span>
                   </div>
-                </div>
-              </div>
-
-              {/* Accent Inset Card */}
-              <div className="glass-panel absolute -bottom-5 -right-4 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/30 to-cyan-500/30 text-cyan-200">
-                  <Award className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-display text-xs font-semibold text-white">
-                    1st Place Winner
-                  </p>
-                  <p className="font-mono text-[10px] text-slate-400">
-                    E-Automate Design Comp.
-                  </p>
                 </div>
               </div>
             </div>
