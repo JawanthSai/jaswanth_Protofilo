@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code, Cpu, Database, Terminal, Users } from 'lucide-react';
+import { Code, Cpu, Database, Rocket, Terminal, Users } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 
 const CATEGORY_ICONS = {
@@ -8,6 +8,7 @@ const CATEGORY_ICONS = {
   'data-api': Database,
   'tools-workflow': Terminal,
   'soft-skills': Users,
+  deployment: Rocket,
 };
 
 const ACCENT_MAP = {
@@ -86,7 +87,7 @@ export default function SkillsSection({ reducedMotion }) {
             </h2>
             <p className="mt-2 max-w-xl text-sm text-slate-400 sm:text-base">
               A balanced full-stack foundation spanning backend languages, React interfaces,
-              relational databases, API documentation, and modern developer workflows.
+              relational databases, API documentation, and live production deployment.
             </p>
           </motion.div>
 
@@ -129,6 +130,10 @@ export default function SkillsSection({ reducedMotion }) {
           {visibleCategories.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.id] || Code;
             const theme = ACCENT_MAP[category.accent] || ACCENT_MAP.cyan;
+            const isFullWidthCard =
+              visibleCategories.length > 1 &&
+              visibleCategories.length % 2 === 1 &&
+              idx === visibleCategories.length - 1;
 
             return (
               <motion.div
@@ -137,7 +142,9 @@ export default function SkillsSection({ reducedMotion }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className={`glass-panel group relative overflow-hidden rounded-3xl p-6 transition-all duration-300 sm:p-7 ${theme.border}`}
+                className={`glass-panel group relative overflow-hidden rounded-3xl p-6 transition-all duration-300 sm:p-7 ${theme.border} ${
+                  isFullWidthCard ? 'md:col-span-2' : ''
+                }`}
               >
                 {/* Subtle Top Corner Gradient Sheen */}
                 <div
@@ -165,7 +172,11 @@ export default function SkillsSection({ reducedMotion }) {
                 </div>
 
                 {/* Skill Chips inside Glass Card */}
-                <div className="relative mt-6 grid gap-2.5 sm:grid-cols-2">
+                <div
+                  className={`relative mt-6 grid gap-2.5 ${
+                    isFullWidthCard ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
+                  }`}
+                >
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}

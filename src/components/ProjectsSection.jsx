@@ -7,17 +7,17 @@ import {
   ExternalLink,
   Flame,
   Globe,
-  Laugh,
   Layers,
   Music,
   Sparkles,
   Trophy,
   X,
+  Zap,
 } from 'lucide-react';
 import { INTEREST_ITEMS, PROJECTS } from '../data/portfolioData';
 
 const INTEREST_ICONS = {
-  memes: Laugh,
+  memes: Zap,
   movies: Clapperboard,
   sports: Trophy,
 };

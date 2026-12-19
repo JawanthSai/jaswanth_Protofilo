@@ -20,7 +20,7 @@ export const PROFILE = {
   tagline:
     "Associate Software Engineer @ NeuroPi.ai. Turning coffee into clean C#, React & PostgreSQL apps — zero 'works on my machine' excuses.",
   careerObjective:
-    "I'm a Full Stack Developer who turns coffee into code and bugs into life lessons! ☕😂",
+    "I'm a Full Stack Developer who turns coffee into code and bugs into life lessons!",
   photos: {
     hero: '/images/jaswanth-hero.jpg',
     experience: '/images/jaswanth-headshot.jpg',
@@ -86,6 +86,19 @@ export const SKILL_CATEGORIES = [
       { name: 'Communication', tag: 'Cross-Team Clarity', level: 'Core' },
       { name: 'Teamwork', tag: 'Collaborative Delivery', level: 'Core' },
       { name: 'Decision-Making', tag: 'Pragmatic Trade-offs', level: 'Core' },
+    ],
+  },
+  {
+    id: 'deployment',
+    title: 'Deployment & Hosting',
+    subtitle: 'Shipping live production web apps, DNS & indexing',
+    accent: 'cyan',
+    skills: [
+      { name: 'Firebase Hosting', tag: 'Live Web Apps', level: 'Production' },
+      { name: 'Vite & Yarn Builds', tag: 'Static Bundling', level: 'Proficient' },
+      { name: 'Git & GitHub', tag: 'Release Workflow', level: 'Active' },
+      { name: 'Custom Domains & DNS', tag: 'A / TXT & SSL', level: 'Configured' },
+      { name: 'Search Console & SEO', tag: 'Sitemap & Schema', level: 'Configured' },
     ],
   },
 ];

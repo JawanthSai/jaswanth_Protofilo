@@ -115,7 +115,7 @@ export default function AboutSection({ reducedMotion }) {
                   <span>Engineering Profile</span>
                 </div>
                 <span className="rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] text-cyan-200">
-                  Code. Debug. Repeat. ☕💻
+                  Code. Debug. Repeat.
                 </span>
               </div>
               <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
@@ -132,7 +132,7 @@ export default function AboutSection({ reducedMotion }) {
                     My Motto
                   </p>
                   <p className="mt-1 text-sm font-semibold text-slate-100">
-                    Eat. Sleep. Code. Debug. Repeat. 🚀
+                    Eat. Sleep. Code. Debug. Repeat.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-violet-400/20 bg-slate-950/50 p-3.5">
@@ -140,7 +140,7 @@ export default function AboutSection({ reducedMotion }) {
                     Fun Fact
                   </p>
                   <p className="mt-1 text-sm font-medium text-slate-200">
-                    My code works perfectly... until someone asks me to explain it! 🤣
+                    My code works perfectly... until someone asks me to explain it!
                   </p>
                 </div>
               </div>
