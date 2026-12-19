@@ -14,13 +14,13 @@ export const PROFILE = {
   roles: [
     'Associate Software Engineer @ NeuroPi.ai',
     'Full Stack Developer',
-    'C# • Java • React Engineer',
+    'C# • .NET • Java • React Engineer',
     'SQL & PostgreSQL Architect',
   ],
   tagline:
-    "Associate Software Engineer @ NeuroPi.ai. Turning coffee into clean C#, React & PostgreSQL apps — zero 'works on my machine' excuses.",
+    'Associate Software Engineer @ NeuroPi.ai. Part-time coder, full-time cricketer — turning coffee into clean C#, .NET, React & PostgreSQL apps.',
   careerObjective:
-    "I'm a Full Stack Developer who turns coffee into code and bugs into life lessons!",
+    'Part-time coder, full-time cricketer — turning coffee into C# & .NET code and bugs into life lessons!',
   photos: {
     hero: '/images/jaswanth-hero.jpg',
     experience: '/images/jaswanth-headshot.jpg',
@@ -31,7 +31,7 @@ export const PROFILE = {
     { label: 'Current Role', value: 'NeuroPi.ai', detail: 'Associate Software Engineer (June — Present)' },
     { label: 'Freelancing', value: 'Live Web App', detail: 'Active client web application delivery' },
     { label: 'B.Tech CSE', value: '7.63 CGPA', detail: 'Kalasalingam University (2021–2025)' },
-    { label: 'Core Stack', value: 'Full Stack', detail: 'C#, Java, React, SQL, PostgreSQL' },
+    { label: 'Core Stack', value: 'Full Stack', detail: 'C#, .NET, Java, React, SQL, PostgreSQL' },
   ],
   languages: [
     { name: 'English', level: 'Full Professional Proficiency' },
@@ -43,11 +43,12 @@ export const PROFILE = {
 export const SKILL_CATEGORIES = [
   {
     id: 'languages-frontend',
-    title: 'Languages & Frontend',
-    subtitle: 'Application logic & responsive interfaces',
+    title: 'Languages, .NET & Frontend',
+    subtitle: 'Application logic, frameworks & responsive interfaces',
     accent: 'cyan',
     skills: [
       { name: 'C#', tag: 'Backend & OOP', level: 'Proficient' },
+      { name: '.NET', tag: 'Backend Framework', level: 'Proficient' },
       { name: 'Java', tag: 'Enterprise Logic', level: 'Proficient' },
       { name: 'JavaScript', tag: 'ES6+ Web', level: 'Proficient' },
       { name: 'React', tag: 'Modern UI', level: 'Proficient' },
@@ -117,7 +118,7 @@ export const EXPERIENCE_ITEMS = [
       'Developing and maintaining scalable application modules, clean UI components, and backend API integrations.',
       'Collaborating with engineering teammates to troubleshoot issues, optimize queries, and ship reliable production code.',
     ],
-    techStack: ['Full Stack Engineering', 'React / JS', 'C# / Java', 'SQL / PostgreSQL', 'Swagger APIs'],
+    techStack: ['Full Stack Engineering', 'C# / .NET', 'React / JS', 'SQL / PostgreSQL', 'Swagger APIs'],
     accent: 'violet',
   },
   {

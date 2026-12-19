@@ -164,7 +164,7 @@ export default function HeroSection({ reducedMotion }) {
 
             {/* Tech Signal Strip */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
-              {['C#', 'Java', 'React', 'JavaScript', 'PostgreSQL', 'Swagger API'].map((tech) => (
+              {['C#', '.NET', 'Java', 'React', 'JavaScript', 'PostgreSQL', 'Swagger API'].map((tech) => (
                 <span
                   key={tech}
                   className="rounded-lg border border-white/10 bg-slate-900/55 px-2.5 py-1 font-mono text-[11px] text-slate-300 backdrop-blur-sm"
@@ -277,7 +277,7 @@ export default function HeroSection({ reducedMotion }) {
                 </span>
                 <div>
                   <p className="font-display text-xs font-semibold text-white">Full Stack</p>
-                  <p className="font-mono text-[10px] text-slate-400">C# • Java • React</p>
+                  <p className="font-mono text-[10px] text-slate-400">C# • .NET • React</p>
                 </div>
               </div>
 

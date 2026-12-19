@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
+import { Award, Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export default function AboutSection({ reducedMotion }) {
@@ -82,6 +82,21 @@ export default function AboutSection({ reducedMotion }) {
                   </div>
                 </div>
               </div>
+
+              {/* Accent Inset Card */}
+              <div className="glass-panel absolute -bottom-5 -right-4 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/30 to-cyan-500/30 text-cyan-200">
+                  <Award className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-display text-xs font-semibold text-white">
+                    1st Place Winner
+                  </p>
+                  <p className="font-mono text-[10px] text-slate-400">
+                    E-Automate Design Comp.
+                  </p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -107,8 +122,9 @@ export default function AboutSection({ reducedMotion }) {
                 {PROFILE.careerObjective}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Skilled in C#, Java, React, SQL, and PostgreSQL — passionate about building cool
-                things, solving real-world problems, and still learning to understand my own bugs.
+                Skilled in C#, .NET, Java, React, SQL, and PostgreSQL — hitting boundaries on the
+                cricket pitch and shipping clean production code off it, while still learning to
+                understand my own bugs.
               </p>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">

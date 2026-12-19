@@ -285,7 +285,7 @@ export default function ContactSection({ reducedMotion }) {
             Crafted with precision.
           </p>
           <p className="font-mono text-[11px] text-slate-400">
-            C# • Java • React • JavaScript • PostgreSQL • SQL • Swagger
+            C# • .NET • Java • React • JavaScript • PostgreSQL • SQL • Swagger
           </p>
         </footer>
       </div>
