@@ -256,17 +256,6 @@ export const EDUCATION_AND_MILESTONES = [
     accent: 'cyan',
   },
   {
-    id: 'e-automate',
-    type: 'Achievement',
-    date: '1st Place Winner',
-    title: 'E-Automate Design Competition',
-    organization: 'Technical Innovation Award',
-    badge: 'First Place',
-    description:
-      'Awarded First Place in the E-Automate Design Competition, recognized for technical creativity, innovative system design, and practical problem-solving.',
-    accent: 'violet',
-  },
-  {
     id: 'cert-sql',
     type: 'Certification',
     date: 'Infosys SpringBoard',

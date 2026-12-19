@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
+import { Code2, Globe2, Sparkles, UserCheck } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export default function AboutSection({ reducedMotion }) {
@@ -67,34 +67,14 @@ export default function AboutSection({ reducedMotion }) {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-[#0A0F1C]/85 via-transparent to-transparent"
                   />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                    <div>
-                      <p className="font-display text-sm font-semibold text-white">
-                        {PROFILE.displayName}
-                      </p>
-                      <p className="font-mono text-[11px] text-slate-300">
-                        {PROFILE.universityLocation}
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3 py-1 font-mono text-[11px] text-cyan-200">
-                      CSE &apos;25
-                    </span>
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <p className="font-display text-sm font-semibold text-white">
+                      {PROFILE.displayName}
+                    </p>
+                    <p className="font-mono text-[11px] text-slate-300">
+                      {PROFILE.universityLocation}
+                    </p>
                   </div>
-                </div>
-              </div>
-
-              {/* Accent Inset Card */}
-              <div className="glass-panel absolute -bottom-5 -right-4 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/30 to-cyan-500/30 text-cyan-200">
-                  <Award className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-display text-xs font-semibold text-white">
-                    1st Place Winner
-                  </p>
-                  <p className="font-mono text-[10px] text-slate-400">
-                    E-Automate Design Comp.
-                  </p>
                 </div>
               </div>
             </div>
