@@ -122,7 +122,7 @@ export default function AboutSection({ reducedMotion }) {
                 {PROFILE.careerObjective}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Skilled in C#, .NET, Java, React, SQL, and PostgreSQL — hitting boundaries on the
+                Skilled in C#, .NET, Java, React, SQL, and PostgreSQL. Hitting boundaries on the
                 cricket pitch and shipping clean production code off it, while still learning to
                 understand my own bugs.
               </p>

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Dual cursor-reactive system:
+ * Dual pointer & scroll-reactive glow system (Desktop + Mobile):
  * 1. Illuminated tech-grid reflection & ambient spotlight across the background.
- * 2. Smooth 60fps Canvas glowing cursor trail (fading cyan/blue/violet light motes).
+ * 2. Smooth 60fps Canvas glowing trail (follows mouse on desktop, and touch/scroll on phones).
  */
 export default function MouseGlow({ reducedMotion }) {
   const spotlightRef = useRef(null);
@@ -13,7 +13,6 @@ export default function MouseGlow({ reducedMotion }) {
   useEffect(() => {
     if (reducedMotion) return;
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
 
     const spotlight = spotlightRef.current;
     const gridReflect = gridReflectRef.current;
@@ -32,7 +31,10 @@ export default function MouseGlow({ reducedMotion }) {
     let lastTrailX = -999;
     let lastTrailY = -999;
     let rafId = null;
+    let scrollFadeTimer = null;
     const trailDrops = [];
+
+    const isCoarse = () => window.matchMedia('(pointer: coarse)').matches || width < 768;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -43,9 +45,13 @@ export default function MouseGlow({ reducedMotion }) {
       trailCanvas.style.width = `${width}px`;
       trailCanvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const spotSize = isCoarse() ? 440 : 680;
+      spotlight.style.width = `${spotSize}px`;
+      spotlight.style.height = `${spotSize}px`;
     };
 
-    const spawnDrop = (x, y) => {
+    const spawnDrop = (x, y, radius = 11) => {
       const huePick = trailDrops.length % 3;
       const color =
         huePick === 0
@@ -58,25 +64,51 @@ export default function MouseGlow({ reducedMotion }) {
         y,
         born: performance.now(),
         life: 750,
-        radius: 11,
+        radius,
         color,
       });
-      if (trailDrops.length > 42) {
+      const maxDrops = isCoarse() ? 24 : 42;
+      if (trailDrops.length > maxDrops) {
         trailDrops.shift();
       }
     };
 
-    const onMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+    const activateGlowAt = (x, y, trailMinStep = 8, radius = 11) => {
+      targetX = x;
+      targetY = y;
       spotlight.style.opacity = '1';
       gridReflect.style.opacity = '1';
 
-      if (Math.hypot(targetX - lastTrailX, targetY - lastTrailY) >= 8) {
+      if (Math.hypot(targetX - lastTrailX, targetY - lastTrailY) >= trailMinStep) {
         lastTrailX = targetX;
         lastTrailY = targetY;
-        spawnDrop(targetX, targetY);
+        spawnDrop(targetX, targetY, radius);
       }
+    };
+
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      activateGlowAt(e.clientX, e.clientY, 8, 11);
+    };
+
+    const onTouch = (e) => {
+      const touch = e.touches && e.touches[0];
+      if (!touch) return;
+      activateGlowAt(touch.clientX, touch.clientY, 10, 10);
+    };
+
+    const onScroll = () => {
+      if (!isCoarse()) return;
+      const sy = window.scrollY || 0;
+      const scrollX = width * (0.5 + 0.28 * Math.sin(sy * 0.006));
+      const scrollYPos = height * (0.42 + 0.18 * Math.cos(sy * 0.005));
+      activateGlowAt(scrollX, scrollYPos, 14, 10);
+
+      if (scrollFadeTimer) clearTimeout(scrollFadeTimer);
+      scrollFadeTimer = setTimeout(() => {
+        spotlight.style.opacity = '0.45';
+        gridReflect.style.opacity = '0.35';
+      }, 1400);
     };
 
     const onLeave = () => {
@@ -94,13 +126,15 @@ export default function MouseGlow({ reducedMotion }) {
       document.documentElement.style.setProperty('--cursor-x', xPx);
       document.documentElement.style.setProperty('--cursor-y', yPx);
 
-      spotlight.style.transform = `translate3d(${(currentX - 340).toFixed(1)}px, ${(currentY - 340).toFixed(1)}px, 0)`;
+      const halfSpot = isCoarse() ? 220 : 340;
+      spotlight.style.transform = `translate3d(${(currentX - halfSpot).toFixed(1)}px, ${(currentY - halfSpot).toFixed(1)}px, 0)`;
 
-      const mask = `radial-gradient(320px circle at ${xPx} ${yPx}, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 45%, transparent 78%)`;
+      const maskRadius = isCoarse() ? 220 : 320;
+      const mask = `radial-gradient(${maskRadius}px circle at ${xPx} ${yPx}, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 45%, transparent 78%)`;
       gridReflect.style.maskImage = mask;
       gridReflect.style.webkitMaskImage = mask;
 
-      // Render fading glowing cursor trail orbs
+      // Render fading glowing trail orbs
       ctx.clearRect(0, 0, width, height);
       for (let i = trailDrops.length - 1; i >= 0; i--) {
         const drop = trailDrops[i];
@@ -132,14 +166,21 @@ export default function MouseGlow({ reducedMotion }) {
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseleave', onLeave);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (scrollFadeTimer) clearTimeout(scrollFadeTimer);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mouseleave', onLeave);
     };
   }, [reducedMotion]);
@@ -152,35 +193,35 @@ export default function MouseGlow({ reducedMotion }) {
       <div
         ref={gridReflectRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-10 hidden opacity-70 transition-opacity duration-300 md:block"
+        className="pointer-events-none fixed inset-0 z-10 opacity-70 transition-opacity duration-300"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(56, 189, 248, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(139, 92, 246, 0.24) 1px, transparent 1px)',
           backgroundSize: '56px 56px',
           maskImage:
-            'radial-gradient(320px circle at 55vw 35vh, rgba(255,255,255,0.9) 0%, transparent 78%)',
+            'radial-gradient(280px circle at 55vw 35vh, rgba(255,255,255,0.9) 0%, transparent 78%)',
           WebkitMaskImage:
-            'radial-gradient(320px circle at 55vw 35vh, rgba(255,255,255,0.9) 0%, transparent 78%)',
+            'radial-gradient(280px circle at 55vw 35vh, rgba(255,255,255,0.9) 0%, transparent 78%)',
         }}
       />
 
-      {/* Reflective Cursor Aura */}
+      {/* Reflective Cursor & Scroll Aura */}
       <div
         ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-10 hidden h-[680px] w-[680px] rounded-full mix-blend-screen transition-opacity duration-300 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-10 h-[680px] w-[680px] rounded-full mix-blend-screen transition-opacity duration-300"
         style={{
           background:
-            'radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(59, 130, 246, 0.14) 26%, rgba(139, 92, 246, 0.10) 48%, rgba(4, 8, 20, 0) 72%)',
+            'radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(59, 130, 246, 0.15) 26%, rgba(139, 92, 246, 0.11) 48%, rgba(4, 8, 20, 0) 72%)',
           willChange: 'transform',
         }}
       />
 
-      {/* Glowing Cursor Trail Overlay */}
+      {/* Glowing Cursor & Touch Trail Overlay */}
       <canvas
         ref={trailCanvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-40 hidden md:block"
+        className="pointer-events-none fixed inset-0 z-40"
       />
     </>
   );

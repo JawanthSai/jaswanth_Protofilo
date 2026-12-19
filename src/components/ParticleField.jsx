@@ -70,13 +70,13 @@ export default function ParticleField({ reducedMotion }) {
           if (p.y < -10) p.y = height + 10;
           if (p.y > height + 10) p.y = -10;
 
-          if (pointer.active && !isMobile()) {
+          if (pointer.active) {
             const dx = pointer.x - p.x;
             const dy = pointer.y - p.y;
             const dist = Math.hypot(dx, dy);
             if (dist < cursorRadius && dist > 1) {
               nearCursor = 1 - dist / cursorRadius;
-              // Gentle gravitational drift & reflection link toward cursor
+              // Gentle gravitational drift & reflection link toward cursor / scroll focus
               p.x += (dx / dist) * 0.24 * nearCursor;
               p.y += (dy / dist) * 0.24 * nearCursor;
 
@@ -130,6 +130,22 @@ export default function ParticleField({ reducedMotion }) {
       pointer.active = true;
     };
 
+    const onTouchMove = (e) => {
+      const touch = e.touches && e.touches[0];
+      if (!touch) return;
+      pointer.x = touch.clientX;
+      pointer.y = touch.clientY;
+      pointer.active = true;
+    };
+
+    const onScroll = () => {
+      if (!isMobile()) return;
+      const sy = window.scrollY || 0;
+      pointer.x = width * (0.5 + 0.28 * Math.sin(sy * 0.006));
+      pointer.y = height * (0.42 + 0.18 * Math.cos(sy * 0.005));
+      pointer.active = true;
+    };
+
     const onPointerLeave = () => {
       pointer.active = false;
     };
@@ -144,6 +160,9 @@ export default function ParticleField({ reducedMotion }) {
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('mousemove', onPointerMove, { passive: true });
+    window.addEventListener('touchstart', onTouchMove, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseleave', onPointerLeave);
 
     return () => {
@@ -151,6 +170,9 @@ export default function ParticleField({ reducedMotion }) {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('mousemove', onPointerMove);
+      window.removeEventListener('touchstart', onTouchMove);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mouseleave', onPointerLeave);
     };
   }, [reducedMotion]);

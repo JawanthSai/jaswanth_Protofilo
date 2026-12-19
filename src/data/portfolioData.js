@@ -18,9 +18,9 @@ export const PROFILE = {
     'SQL & PostgreSQL Architect',
   ],
   tagline:
-    'Associate Software Engineer @ NeuroPi.ai. Part-time coder, full-time cricketer — turning coffee into clean C#, .NET, React & PostgreSQL apps.',
+    'Associate Software Engineer @ NeuroPi.ai. Part-time coder, full-time cricketer turning coffee into clean C#, .NET, React & PostgreSQL apps.',
   careerObjective:
-    'Part-time coder, full-time cricketer — turning coffee into C# & .NET code and bugs into life lessons!',
+    'Part-time coder, full-time cricketer turning coffee into C# & .NET code and bugs into life lessons!',
   photos: {
     hero: '/images/jaswanth-hero.jpg',
     experience: '/images/jaswanth-headshot.jpg',
