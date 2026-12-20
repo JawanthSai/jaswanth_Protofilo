@@ -11,13 +11,21 @@ import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
 import PlayCanvas from './components/PlayCanvas';
 
+function resolveSkyFromHour(hour) {
+  if (hour >= 5 && hour < 8) return 'dawn';
+  if (hour >= 8 && hour < 17) return 'day';
+  if (hour >= 17 && hour < 19) return 'dawn';
+  return 'night';
+}
+
 export default function App() {
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false
   );
-  const [skyMode, setSkyMode] = useState('day');
+  const [selectedSkyMode, setSelectedSkyMode] = useState('live');
+  const [currentHour, setCurrentHour] = useState(() => new Date().getHours());
   const [viewMode, setViewMode] = useState('portfolio');
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -28,11 +36,21 @@ export default function App() {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentHour(new Date().getHours());
+    }, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const activeSky =
+    selectedSkyMode === 'live' ? resolveSkyFromHour(currentHour) : selectedSkyMode;
+
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
-      <div className="sky-app" data-sky={skyMode}>
-        {/* Pure Living Sky (Day Clouds / Dawn / Night Aurora / Rain) — no dark tech grid */}
-        <AtmosphericSky mode={skyMode} reducedMotion={reducedMotion} />
+      <div className="sky-app" data-sky={activeSky}>
+        {/* Pure Living Sky (auto-switches Day / Dawn / Night based on visitor's local time) */}
+        <AtmosphericSky mode={activeSky} reducedMotion={reducedMotion} />
 
         {/* Floating Top-Left Tab Pill Switcher (Work | About | Experience | Canvas) */}
         <Navbar
@@ -44,10 +62,11 @@ export default function App() {
           }}
         />
 
-        {/* Top-Right Weather / Sky Chip & Bottom Edge-Fade Blur */}
+        {/* Top-Right Live Visitor Time & Sky Switcher + Bottom Edge-Fade Blur */}
         <AtmosphereDock
-          mode={skyMode}
-          onChangeMode={setSkyMode}
+          selectedMode={selectedSkyMode}
+          activeSky={activeSky}
+          onChangeMode={setSelectedSkyMode}
           hideEdgeFade={viewMode === 'canvas'}
         />
 

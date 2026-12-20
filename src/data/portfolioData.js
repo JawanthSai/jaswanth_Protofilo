@@ -216,7 +216,7 @@ export const INTEREST_ITEMS = [
     title: 'Memes',
     subtitle: 'Debugging Fuel & Tech Humor',
     badge: 'Daily Sanity',
-    image: '/images/interest-memes.jpg',
+    image: '/images/interest-memes.svg',
     description:
       'Because every 2-hour bug hunt deserves a top-tier developer meme once the build finally goes green.',
     accent: 'cyan',

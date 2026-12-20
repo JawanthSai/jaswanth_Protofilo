@@ -1,19 +1,40 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, CloudRain, MoonStar, Sun, Sunrise } from 'lucide-react';
+import { ChevronDown, Clock, CloudRain, MoonStar, Sun, Sunrise } from 'lucide-react';
 
-const SKY_MODES = [
-  { id: 'day', label: 'Day', temp: 'Clear Sky', icon: Sun },
-  { id: 'dawn', label: 'Dawn', temp: 'Twilight', icon: Sunrise },
-  { id: 'night', label: 'Night', temp: 'Aurora', icon: MoonStar },
-  { id: 'rain', label: 'Rain', temp: 'Showers', icon: CloudRain },
+const SKY_OPTIONS = [
+  { id: 'live', label: 'Live', sub: 'Auto by time', icon: Clock },
+  { id: 'day', label: 'Day', sub: 'Clear Sky', icon: Sun },
+  { id: 'dawn', label: 'Dawn', sub: 'Twilight', icon: Sunrise },
+  { id: 'night', label: 'Night', sub: 'Aurora', icon: MoonStar },
+  { id: 'rain', label: 'Rain', sub: 'Showers', icon: CloudRain },
 ];
 
+function formatVisitorTime(date) {
+  return date.toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 /**
- * thoufik.space-inspired top-right expandable weather/sky chip + bottom edge-fade blur.
+ * thoufik.space-style top-right weather & live visitor-time chip + bottom edge-fade blur.
  */
-export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFade = false }) {
+export default function AtmosphereDock({
+  selectedMode = 'live',
+  activeSky = 'day',
+  onChangeMode,
+  hideEdgeFade = false,
+}) {
   const [atBottom, setAtBottom] = useState(false);
   const [open, setOpen] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNow(new Date());
+    }, 15000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const checkScroll = () => {
@@ -26,8 +47,10 @@ export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFad
     return () => window.removeEventListener('scroll', checkScroll);
   }, []);
 
-  const current = SKY_MODES.find((m) => m.id === mode) || SKY_MODES[0];
-  const CurrentIcon = current.icon;
+  const currentSkyMeta =
+    SKY_OPTIONS.find((m) => m.id === activeSky) || SKY_OPTIONS[1];
+  const CurrentIcon = currentSkyMeta.icon;
+  const timeLabel = formatVisitorTime(now);
 
   return (
     <>
@@ -56,20 +79,22 @@ export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFad
         </div>
       )}
 
-      {/* Top-Right Living Sky Weather Chip (like thoufik.space .sky-environment) */}
+      {/* Top-Right Live Time & Sky Chip (like thoufik.space .sky-environment) */}
       <div className="fixed right-4 top-4 z-40 sm:right-8 sm:top-6">
         <div className="relative flex flex-col items-end">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label="Switch sky atmosphere"
-            className="sky-pill inline-flex h-11 items-center gap-2 px-4 text-xs font-medium sm:h-12 sm:text-sm"
+            aria-label="Live local time and sky atmosphere"
+            className="sky-pill inline-flex h-11 items-center gap-2 px-4 text-xs font-medium tabular-nums sm:h-12 sm:text-sm"
           >
             <CurrentIcon className="h-4 w-4 shrink-0" />
-            <span>{current.label}</span>
-            <span className="hidden opacity-50 sm:inline">•</span>
-            <span className="hidden opacity-75 sm:inline">{current.temp}</span>
+            <span>{timeLabel}</span>
+            <span className="hidden opacity-45 sm:inline">•</span>
+            <span className="hidden opacity-80 sm:inline">
+              {selectedMode === 'live' ? `${currentSkyMeta.label} (Live)` : currentSkyMeta.label}
+            </span>
             <ChevronDown
               className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${
                 open ? 'rotate-180' : ''
@@ -78,10 +103,10 @@ export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFad
           </button>
 
           {open && (
-            <div className="sky-glass-card mt-2 w-44 overflow-hidden rounded-2xl p-1.5">
-              {SKY_MODES.map((m) => {
+            <div className="sky-modal-card mt-2 w-48 overflow-hidden rounded-2xl p-1.5">
+              {SKY_OPTIONS.map((m) => {
                 const Icon = m.icon;
-                const active = mode === m.id;
+                const active = selectedMode === m.id;
                 return (
                   <button
                     key={m.id}
@@ -92,7 +117,7 @@ export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFad
                     }}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
                       active
-                        ? 'bg-white/15 font-semibold'
+                        ? 'bg-white/15 font-semibold ring-1 ring-[var(--sky-border)]'
                         : 'opacity-80 hover:bg-white/10 hover:opacity-100'
                     }`}
                   >
@@ -100,7 +125,7 @@ export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFad
                       <Icon className="h-3.5 w-3.5" />
                       <span>{m.label}</span>
                     </span>
-                    <span className="text-[11px] opacity-65">{m.temp}</span>
+                    <span className="text-[11px] opacity-65">{m.sub}</span>
                   </button>
                 );
               })}
