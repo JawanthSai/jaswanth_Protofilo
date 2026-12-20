@@ -104,7 +104,7 @@ export default function ProjectsSection({ reducedMotion }) {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden bg-[#060919] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#060919]/82 py-24 sm:py-28"
     >
       {/* Distinct Background: Midnight Indigo + Dual Radial Glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

@@ -6,7 +6,7 @@ export default function AboutSection({ reducedMotion }) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#0A0F1C] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#0A0F1C]/82 py-24 sm:py-28"
     >
       {/* Distinct Background: Deep Charcoal + Micro-Dot Matrix + Subtle Cyan/Indigo Corner Glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

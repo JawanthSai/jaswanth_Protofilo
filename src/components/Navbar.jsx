@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Sparkles, X } from 'lucide-react';
+import { LayoutGrid, Menu, Sparkles, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ reducedMotion }) {
+export default function Navbar({ reducedMotion, viewMode = 'portfolio', onChangeView }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,6 +26,7 @@ export default function Navbar({ reducedMotion }) {
   }, []);
 
   useEffect(() => {
+    if (viewMode !== 'portfolio') return;
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
     if (!sections.length) return;
 
@@ -42,10 +43,18 @@ export default function Navbar({ reducedMotion }) {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [viewMode]);
 
   const handleNavClick = (id) => {
     setMobileOpen(false);
+    if (viewMode !== 'portfolio' && onChangeView) {
+      onChangeView('portfolio');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      }, 60);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -107,18 +116,43 @@ export default function Navbar({ reducedMotion }) {
           })}
         </nav>
 
-        {/* Actions */}
+        {/* Actions: Portfolio / Canvas Switcher (thoufik.space style) */}
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('contact');
-            }}
-            className="hidden items-center gap-1.5 rounded-full border border-cyan-400/30 bg-gradient-to-r from-cyan-500/15 via-blue-500/15 to-violet-500/20 px-4 py-1.5 text-xs font-semibold text-cyan-100 transition hover:border-cyan-300/60 hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.55)] md:inline-flex"
-          >
-            <span>Hire / Contact</span>
-          </a>
+          {onChangeView && (
+            <div
+              role="tablist"
+              aria-label="Site view mode"
+              className="flex items-center rounded-full border border-white/15 bg-slate-900/65 p-0.5 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'portfolio'}
+                onClick={() => onChangeView('portfolio')}
+                className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                  viewMode === 'portfolio'
+                    ? 'bg-gradient-to-r from-cyan-500/30 to-violet-500/30 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Work
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'canvas'}
+                onClick={() => onChangeView('canvas')}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                  viewMode === 'canvas'
+                    ? 'bg-gradient-to-r from-cyan-500/30 to-violet-500/30 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <LayoutGrid className="h-3 w-3" />
+                <span>Canvas</span>
+              </button>
+            </div>
+          )}
 
           <button
             type="button"

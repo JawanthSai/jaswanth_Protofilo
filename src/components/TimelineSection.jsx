@@ -45,7 +45,7 @@ export default function TimelineSection({ reducedMotion }) {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-[#080C18] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#080C18]/84 py-24 sm:py-28"
     >
       {/* Distinct Background: Minimal Deep Charcoal-Navy + Subtle Accent Glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

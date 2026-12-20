@@ -45,7 +45,7 @@ export default function HeroSection({ reducedMotion }) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#040814] pb-20 pt-28 sm:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden bg-transparent pb-20 pt-28 sm:pt-32"
     >
       {/* Hero Distinct Background: Midnight Navy + Animated Blue-Violet Gradient Mesh + Tech Grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

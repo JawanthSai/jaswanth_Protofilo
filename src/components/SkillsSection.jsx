@@ -53,7 +53,7 @@ export default function SkillsSection({ reducedMotion }) {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#070B16] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#070B16]/84 py-24 sm:py-28"
     >
       {/* Distinct Background: Deep Obsidian Slate + Subtle Diagonal Grid + Ambient Edge Glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
