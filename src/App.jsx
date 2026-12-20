@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import AtmosphericSky from './components/AtmosphericSky';
 import AtmosphereDock from './components/AtmosphereDock';
-import ParticleField from './components/ParticleField';
 import MouseGlow from './components/MouseGlow';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
+import AboutSection from './components/AboutSection';
 import TimelineSection from './components/TimelineSection';
+import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
 import PlayCanvas from './components/PlayCanvas';
 
@@ -19,8 +18,9 @@ export default function App() {
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false
   );
-  const [skyMode, setSkyMode] = useState('aurora');
+  const [skyMode, setSkyMode] = useState('night');
   const [viewMode, setViewMode] = useState('portfolio');
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,17 +31,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
-      <div className={`relative min-h-screen bg-[#040814] text-slate-100 ${reducedMotion ? 'reduce-motion' : ''}`}>
-        {/* Living Night Sky Atmosphere (Aurora / Rain / Clear) */}
+      <div className="sky-app" data-sky={skyMode}>
+        {/* Full-screen Living Sky (Night Aurora / Dawn / Day Clouds / Rain) */}
         <AtmosphericSky mode={skyMode} reducedMotion={reducedMotion} />
-
-        {/* Global Subtle Particle & Constellation Field */}
-        <ParticleField reducedMotion={reducedMotion} />
 
         {/* Desktop-only Mouse-Following Reflective Spotlight & Trail */}
         <MouseGlow reducedMotion={reducedMotion} />
 
-        {/* Sticky Glass Navigation with Work / Canvas Switcher */}
+        {/* Floating Top-Left Tab Pill Switcher (Work | About | Experience | Canvas) */}
         <Navbar
           reducedMotion={reducedMotion}
           viewMode={viewMode}
@@ -51,26 +48,37 @@ export default function App() {
           }}
         />
 
-        {/* Main View: Portfolio Scroll Flow or Draggable Canvas Playground */}
-        {viewMode === 'canvas' ? (
-          <PlayCanvas />
-        ) : (
-          <main className="relative z-20">
-            <HeroSection reducedMotion={reducedMotion} />
-            <AboutSection reducedMotion={reducedMotion} />
-            <SkillsSection reducedMotion={reducedMotion} />
-            <ProjectsSection reducedMotion={reducedMotion} />
-            <TimelineSection reducedMotion={reducedMotion} />
-            <ContactSection reducedMotion={reducedMotion} />
-          </main>
-        )}
-
-        {/* Bottom Edge-Fade Blur & Floating Atmosphere Dock */}
+        {/* Top-Right Weather / Sky Chip & Bottom Edge-Fade Blur */}
         <AtmosphereDock
           mode={skyMode}
           onChangeMode={setSkyMode}
           hideEdgeFade={viewMode === 'canvas'}
         />
+
+        {/* Main Content: Centered 716px Editorial Flow or Draggable Canvas */}
+        {viewMode === 'canvas' ? (
+          <PlayCanvas />
+        ) : (
+          <main className="relative z-10">
+            <HeroSection
+              reducedMotion={reducedMotion}
+              onOpenCanvas={() => {
+                setViewMode('canvas');
+                window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+              }}
+              onOpenContact={() => setContactOpen(true)}
+            />
+            <ProjectsSection reducedMotion={reducedMotion} />
+            <AboutSection reducedMotion={reducedMotion} />
+            <TimelineSection reducedMotion={reducedMotion} />
+            <SkillsSection reducedMotion={reducedMotion} />
+            <ContactSection
+              reducedMotion={reducedMotion}
+              contactOpen={contactOpen}
+              setContactOpen={setContactOpen}
+            />
+          </main>
+        )}
       </div>
     </MotionConfig>
   );

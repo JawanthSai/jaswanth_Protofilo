@@ -5,11 +5,6 @@ import {
   CheckCircle2,
   Clapperboard,
   ExternalLink,
-  Flame,
-  Globe,
-  Layers,
-  Music,
-  Sparkles,
   Trophy,
   X,
   Zap,
@@ -22,296 +17,148 @@ const INTEREST_ICONS = {
   sports: Trophy,
 };
 
-const PROJECT_ACCENT_STYLES = {
-  cyan: {
-    border: 'border-cyan-400/25',
-    cardHover:
-      'border-cyan-400/20 hover:border-cyan-400/50 hover:shadow-[0_24px_60px_-20px_rgba(6,182,212,0.35)]',
-    badge: 'border-emerald-400/40 text-emerald-200',
-    iconColor: 'text-cyan-300',
-    categoryText: 'text-cyan-300',
-    checkColor: 'text-cyan-400',
-    btn: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25',
-    badgeText: 'Live Freelance Deployment',
-    BadgeIcon: Globe,
-    CornerIcon: Lock,
-  },
-  violet: {
-    border: 'border-violet-400/25',
-    cardHover:
-      'border-violet-400/20 hover:border-violet-400/50 hover:shadow-[0_24px_60px_-20px_rgba(139,92,246,0.35)]',
-    badge: 'border-violet-400/40 text-violet-200',
-    iconColor: 'text-violet-300',
-    categoryText: 'text-violet-300',
-    checkColor: 'text-violet-400',
-    btn: 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25',
-    badgeText: 'Cosmetic Recommendation',
-    BadgeIcon: Sparkles,
-    CornerIcon: Sparkles,
-  },
-  blue: {
-    border: 'border-blue-400/25',
-    cardHover:
-      'border-blue-400/20 hover:border-blue-400/50 hover:shadow-[0_24px_60px_-20px_rgba(59,130,246,0.35)]',
-    badge: 'border-blue-400/40 text-blue-200',
-    iconColor: 'text-blue-300',
-    categoryText: 'text-blue-300',
-    checkColor: 'text-blue-400',
-    btn: 'border-blue-400/35 bg-blue-500/15 text-blue-200 hover:bg-blue-500/25',
-    badgeText: 'Music Recommendation',
-    BadgeIcon: Music,
-    CornerIcon: Music,
-  },
-};
-
 /**
- * Rich visual preview banner per project card featuring bespoke generated artwork + architectural overlay.
+ * thoufik.space-style Selected Work cards (716px centered editorial showcase)
+ * + Interests bento row (Memes, Movies - Big fan of Jr. NTR, Sports).
  */
-function ProjectVisualBanner({ project }) {
-  const style = PROJECT_ACCENT_STYLES[project.accent] || PROJECT_ACCENT_STYLES.cyan;
-  const { BadgeIcon } = style;
-
-  return (
-    <div className={`relative aspect-video overflow-hidden rounded-2xl border ${style.border} bg-[#060B1A]`}>
-      <img
-        src={project.image}
-        alt={project.title}
-        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-      />
-      {/* Subtle bottom edge vignette only so the artwork stays crystal clear */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(4,8,20,0.18) 0%, rgba(4,8,20,0) 40%, rgba(4,8,20,0.55) 100%)',
-        }}
-      />
-
-      <span
-        className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] backdrop-blur-md ${style.badge}`}
-      >
-        <BadgeIcon className="h-3 w-3" />
-        {style.badgeText}
-      </span>
-    </div>
-  );
-}
-
 export default function ProjectsSection({ reducedMotion }) {
   const [activeProject, setActiveProject] = useState(null);
 
   return (
     <section
       id="projects"
-      className="relative overflow-hidden bg-[#060919]/82 py-24 sm:py-28"
+      aria-label="Selected work and interests"
+      className="mx-auto max-w-[748px] px-6 py-16 sm:py-24"
     >
-      {/* Distinct Background: Midnight Indigo + Dual Radial Glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute -left-32 top-1/4 h-[440px] w-[440px] rounded-full opacity-20 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #06B6D4 0%, transparent 70%)' }}
-        />
-        <div
-          className="absolute -right-28 bottom-1/4 h-[460px] w-[460px] rounded-full opacity-25 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 70%)' }}
-        />
-      </div>
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="mb-10"
+      >
+        <p className="font-mono text-xs uppercase tracking-[0.16em] opacity-65">Selected Work</p>
+        <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
+          Projects &amp; live builds.
+        </h2>
+      </motion.div>
 
-      <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="mb-14 max-w-2xl"
-        >
-          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-violet-400">
-            <Layers className="h-3.5 w-3.5" />
-            03 / Featured Projects &amp; Interests
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Live Freelance Work &amp;{' '}
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-400 bg-clip-text text-transparent">
-              Engineering Highlights
-            </span>
-          </h2>
-          <p className="mt-2 text-sm text-slate-400 sm:text-base">
-            Live freelance web development, personalized recommendation engines, and the interests
-            that keep creativity sharp outside work.
-          </p>
-        </motion.div>
+      {/* Stacked Editorial Project Cards (like thoufik.space sky-work-projects) */}
+      <div className="space-y-12">
+        {PROJECTS.map((project, idx) => (
+          <motion.article
+            key={project.id}
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: idx * 0.08 }}
+            className="group"
+          >
+            {/* Rounded Glass Preview Frame */}
+            <div className="sky-glass-card overflow-hidden rounded-[20px] p-2 transition-transform duration-300 group-hover:-translate-y-1">
+              <div className="relative aspect-video overflow-hidden rounded-[14px]">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
 
-        {/* Visually Distinct Project Cards */}
-        <div className="grid gap-7 lg:grid-cols-3">
-          {PROJECTS.map((project, idx) => {
-            const style = PROJECT_ACCENT_STYLES[project.accent] || PROJECT_ACCENT_STYLES.cyan;
-            return (
-              <motion.article
-                key={project.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: idx * 0.1 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-slate-900/55 p-5 backdrop-blur-xl transition-all duration-300 sm:p-6 ${style.cardHover}`}
-              >
-                <div>
-                  <ProjectVisualBanner project={project} />
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className={`font-mono text-[10px] font-medium uppercase tracking-wider ${style.categoryText}`}
-                    >
-                      {project.category}
-                    </span>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-slate-400">
-                      {project.period}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-xl font-bold text-white transition group-hover:text-cyan-100">
+            {/* Clean Editorial Caption (like thoufik.space sky-project-caption) */}
+            <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+              <div className="max-w-xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4">
                     {project.title}
                   </h3>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    {project.summary}
-                  </p>
-
-                  {/* Metrics Row */}
-                  <div className="mt-4 grid grid-cols-3 gap-2">
-                    {project.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="rounded-xl border border-white/10 bg-slate-950/50 px-2.5 py-2"
-                      >
-                        <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">
-                          {m.label}
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-semibold text-slate-100">{m.value}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Key Contributions */}
-                  <ul className="mt-4 space-y-2">
-                    {project.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-300"
-                      >
-                        <CheckCircle2
-                          className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${style.checkColor}`}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="sky-inline-tag font-mono text-[11px] opacity-85">
+                    {project.period}
+                  </span>
                 </div>
-
-                {/* Tech Stack & Actions */}
-                <div className="mt-5 border-t border-white/10 pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] text-slate-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_16px_-3px_rgba(6,182,212,0.6)] transition hover:scale-[1.03]"
-                      >
-                        <span>Live App</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${style.btn}`}
+                <p className="mt-2 text-sm leading-relaxed opacity-80">{project.summary}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-[var(--sky-border)] bg-[var(--sky-tag-glass)] px-2 py-0.5 font-mono text-[11px] opacity-85"
                     >
-                      <span>Architecture</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              </motion.article>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sky-pill-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
+                  >
+                    <span>Live App</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="sky-pill inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
+                >
+                  <span>Architecture</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      {/* Beyond Code: Interests (Memes, Movies - Big Fan of Jr. NTR, Sports) */}
+      <div className="mt-20">
+        <div className="mb-7">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] opacity-65">Beyond Code</p>
+          <h3 className="mt-2 text-2xl font-medium tracking-[-0.03em]">
+            Memes, Movies &amp; Sports.
+          </h3>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-3">
+          {INTEREST_ITEMS.map((item, idx) => {
+            const Icon = INTEREST_ICONS[item.id] || Zap;
+            return (
+              <motion.div
+                key={item.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="sky-glass-card group overflow-hidden rounded-[20px] p-2 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[14px]">
+                  <img
+                    src={item.image}
+                    alt={`${item.title} — ${item.subtitle}`}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="sky-pill absolute left-2.5 top-2.5 inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[10px] font-medium">
+                    <Icon className="h-3 w-3" />
+                    {item.badge}
+                  </span>
+                </div>
+                <div className="p-3">
+                  <h4 className="text-base font-medium">{item.title}</h4>
+                  <p className="mt-0.5 font-mono text-[11px] opacity-70">{item.subtitle}</p>
+                  <p className="mt-2 text-xs leading-relaxed opacity-80">{item.description}</p>
+                </div>
+              </motion.div>
             );
           })}
         </div>
-
-        {/* Interests Showcase: Memes, Movies & Sports */}
-        <div className="mt-16">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
-                <Flame className="h-3.5 w-3.5" />
-                Beyond Code • Interests
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-                Memes, Movies &amp;{' '}
-                <span className="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
-                  Sports
-                </span>
-              </h3>
-            </div>
-            <p className="max-w-md text-xs text-slate-400 sm:text-sm">
-              What keeps the energy high after shipping code — tech humor, great cinema, and
-              competitive cricket.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {INTEREST_ITEMS.map((item, idx) => {
-              const Icon = INTEREST_ICONS[item.id] || Flame;
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="glass-panel group overflow-hidden rounded-3xl transition duration-300 hover:border-cyan-400/40"
-                >
-                  <div className="relative h-44 overflow-hidden bg-slate-950">
-                    <img
-                      src={item.image}
-                      alt={`${item.title} — ${item.subtitle}`}
-                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090F22] via-transparent to-[#040814]/40"
-                    />
-                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#040814]/80 px-2.5 py-1 font-mono text-[10px] text-cyan-200 backdrop-blur-md">
-                      <Icon className="h-3 w-3" />
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <div className="p-5">
-                    <h4 className="font-display text-xl font-bold text-white">{item.title}</h4>
-                    <p className="mt-0.5 font-mono text-[11px] text-violet-300">{item.subtitle}</p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
       </div>
 
-      {/* Project Architecture Detail Modal */}
+      {/* Project Architecture Lightbox Modal */}
       <AnimatePresence>
         {activeProject && (
           <motion.div
@@ -319,61 +166,57 @@ export default function ProjectsSection({ reducedMotion }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, scale: 0.95, y: 12 }}
+              initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+              exit={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
+              className="sky-glass-card relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
             >
               <button
                 type="button"
                 onClick={() => setActiveProject(null)}
                 aria-label="Close modal"
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                className="sky-pill absolute right-5 top-5 flex h-9 w-9 items-center justify-center"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="font-mono text-xs uppercase tracking-wider text-cyan-300">
+              <span className="font-mono text-xs uppercase tracking-wider opacity-75">
                 {activeProject.category}
               </span>
-              <h3 className="mt-2 pr-10 font-display text-2xl font-bold text-white">
+              <h3 className="mt-2 pr-10 text-2xl font-medium tracking-tight">
                 {activeProject.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                {activeProject.summary}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed opacity-85">{activeProject.summary}</p>
 
               <div className="mt-6">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider opacity-70">
                   System Pipeline Stages
                 </p>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {activeProject.architectureNodes.map((node, i) => (
                     <div
                       key={node}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3"
+                      className="flex items-center gap-3 rounded-2xl border border-[var(--sky-border)] bg-[var(--sky-glass)] px-4 py-3"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/20 font-mono text-xs font-semibold text-cyan-300">
-                        0{i + 1}
-                      </span>
-                      <span className="text-xs font-medium text-slate-200">{node}</span>
+                      <span className="font-mono text-xs font-semibold opacity-75">0{i + 1}</span>
+                      <span className="text-xs font-medium">{node}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="mt-6">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  Implemented Details
+                <p className="font-mono text-[11px] uppercase tracking-wider opacity-70">
+                  Key Highlights
                 </p>
                 <ul className="mt-3 space-y-2">
                   {activeProject.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-xs text-slate-300 sm:text-sm">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                    <li key={h} className="flex items-start gap-2 text-xs opacity-85 sm:text-sm">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -381,12 +224,12 @@ export default function ProjectsSection({ reducedMotion }) {
               </div>
 
               {activeProject.liveUrl && (
-                <div className="mt-6 border-t border-white/10 pt-5">
+                <div className="mt-6 border-t border-[var(--sky-border)] pt-5">
                   <a
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:scale-[1.02]"
+                    className="sky-pill-primary inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium"
                   >
                     <span>Open Live Application</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -397,12 +240,6 @@ export default function ProjectsSection({ reducedMotion }) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Smooth Transition Bridge to Experience & Education */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#080C18]"
-      />
     </section>
   );
 }

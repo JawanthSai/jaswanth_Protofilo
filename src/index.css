@@ -2,317 +2,286 @@
 
 @layer base {
   :root {
-    --bg-navy: #040814;
-    --bg-charcoal: #0a0f1c;
-    --bg-slate-deep: #070b16;
-    --bg-indigo-deep: #060919;
-    --accent-cyan: #06b6d4;
-    --accent-blue: #3b82f6;
-    --accent-violet: #8b5cf6;
+    --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sky-home-width: 716px;
+    --sky-section-gap: 96px;
+    --sky-bottom-blur-height: 6rem;
   }
 
   html {
-    background-color: var(--bg-navy);
-    color: #f1f5f9;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-  }
-
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-  }
-
-  /* Custom refined scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #040814;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.45));
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgba(6, 182, 212, 0.7), rgba(139, 92, 246, 0.7));
+    font-family: var(--font-mono);
   }
 }
 
-/* ==============================
-   Gradient Mesh & Ambient Orbs
-   ============================== */
-@keyframes meshFloatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(3%, -4%, 0) scale(1.06);
-  }
-  66% {
-    transform: translate3d(-4%, 3%, 0) scale(0.97);
-  }
-}
-
-@keyframes meshFloatReverse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-4%, -3%, 0) scale(1.08);
-  }
-}
-
-@keyframes pulseAura {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes spinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes lightTrailX {
-  0% {
-    transform: translateX(-30%) translateZ(0);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.65;
-  }
-  75% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateX(130%) translateZ(0);
-    opacity: 0;
-  }
-}
-
-@keyframes lightTrailY {
-  0% {
-    transform: translateY(-30%) translateZ(0);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.5;
-  }
-  75% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateY(130%) translateZ(0);
-    opacity: 0;
-  }
-}
-
-@keyframes cubeRotate3D {
-  0% {
-    transform: rotateX(22deg) rotateY(0deg) rotateZ(8deg);
-  }
-  50% {
-    transform: rotateX(38deg) rotateY(180deg) rotateZ(16deg);
-  }
-  100% {
-    transform: rotateX(22deg) rotateY(360deg) rotateZ(8deg);
-  }
-}
-
-@keyframes ringOrbit3D {
-  0% {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
-  }
-  100% {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
-  }
-}
-
-.animate-mesh-slow {
-  animation: meshFloatSlow 18s ease-in-out infinite;
-}
-
-.animate-mesh-reverse {
-  animation: meshFloatReverse 22s ease-in-out infinite;
-}
-
-.animate-pulse-aura {
-  animation: pulseAura 6s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spinSlow 28s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spinReverse 36s linear infinite;
-}
-
-.animate-float-gentle {
-  animation: floatGentle 6s ease-in-out infinite;
-}
-
-.animate-trail-x {
-  animation: lightTrailX 9s linear infinite;
-}
-
-.animate-trail-y {
-  animation: lightTrailY 11s linear infinite;
-}
-
-/* ==============================
-   3D Geometric CSS Primitives
-   ============================== */
-.perspective-800 {
-  perspective: 800px;
-}
-
-.cube-3d {
-  width: 68px;
-  height: 68px;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: cubeRotate3D 20s linear infinite;
-}
-
-.cube-3d-sm {
-  width: 42px;
-  height: 42px;
-}
-
-.cube-face {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(139, 92, 246, 0.06));
-  backdrop-filter: blur(4px);
-  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.08);
-}
-
-.cube-3d:not(.cube-3d-sm) .cube-front  { transform: rotateY(0deg) translateZ(34px); }
-.cube-3d:not(.cube-3d-sm) .cube-back   { transform: rotateY(180deg) translateZ(34px); }
-.cube-3d:not(.cube-3d-sm) .cube-right  { transform: rotateY(90deg) translateZ(34px); }
-.cube-3d:not(.cube-3d-sm) .cube-left   { transform: rotateY(-90deg) translateZ(34px); }
-.cube-3d:not(.cube-3d-sm) .cube-top    { transform: rotateX(90deg) translateZ(34px); }
-.cube-3d:not(.cube-3d-sm) .cube-bottom { transform: rotateX(-90deg) translateZ(34px); }
-
-.cube-3d-sm .cube-front  { transform: rotateY(0deg) translateZ(21px); }
-.cube-3d-sm .cube-back   { transform: rotateY(180deg) translateZ(21px); }
-.cube-3d-sm .cube-right  { transform: rotateY(90deg) translateZ(21px); }
-.cube-3d-sm .cube-left   { transform: rotateY(-90deg) translateZ(21px); }
-.cube-3d-sm .cube-top    { transform: rotateX(90deg) translateZ(21px); }
-.cube-3d-sm .cube-bottom { transform: rotateX(-90deg) translateZ(21px); }
-
-.orbit-ring-3d {
-  transform-style: preserve-3d;
-  animation: ringOrbit3D 22s linear infinite;
-}
-
-/* ==============================
-   Background Patterns & Glass
-   ============================== */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.bg-micro-dots {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-.bg-diagonal-lines {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(56, 189, 248, 0.03) 0px,
-    rgba(56, 189, 248, 0.03) 1px,
-    transparent 1px,
-    transparent 24px
+/* =========================================================
+   thoufik.space Living Sky Theme Variables & Glass Surfaces
+   ========================================================= */
+.sky-app {
+  --theme-blend: 0;
+  --sky-top: #071022;
+  --sky-bottom: #14223d;
+  --sky-ink: #f6f8fd;
+  --sky-secondary: #b9c5d9;
+  --sky-glass: rgba(255, 255, 255, 0.09);
+  --sky-panel-glass: rgba(15, 23, 42, 0.44);
+  --sky-tag-glass: rgba(255, 255, 255, 0.12);
+  --sky-border: rgba(255, 255, 255, 0.16);
+  --sky-glass-reflection: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(185, 219, 255, 0.06) 36%,
+    transparent 62%,
+    rgba(255, 255, 255, 0.04)
   );
+  --sky-shadow: 0 12px 38px rgba(7, 16, 34, 0.28);
+  color: var(--sky-ink);
+  font-family: var(--font-sans);
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  transition: color 0.55s ease;
 }
 
-.glass-panel {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.68), rgba(10, 15, 30, 0.48));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 20px 50px -20px rgba(2, 6, 23, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+.sky-app[data-sky='day'] {
+  --theme-blend: 1;
+  --sky-top: #4c82b4;
+  --sky-bottom: #d9e1db;
+  --sky-ink: #162332;
+  --sky-secondary: #3c4f63;
+  --sky-glass: rgba(255, 255, 255, 0.34);
+  --sky-panel-glass: rgba(255, 255, 255, 0.58);
+  --sky-tag-glass: rgba(255, 255, 255, 0.48);
+  --sky-border: rgba(22, 35, 50, 0.12);
+  --sky-glass-reflection: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.22) 38%,
+    transparent 64%,
+    rgba(255, 255, 255, 0.18)
+  );
+  --sky-shadow: 0 12px 36px rgba(16, 42, 65, 0.12);
 }
 
-.glass-pill {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 8px 24px -10px rgba(2, 6, 23, 0.6);
+.sky-app[data-sky='dawn'] {
+  --theme-blend: 0.45;
+  --sky-top: #26294b;
+  --sky-bottom: #cf9db2;
+  --sky-ink: #f8f9fc;
+  --sky-secondary: #e2d8ea;
+  --sky-glass: rgba(255, 255, 255, 0.14);
+  --sky-panel-glass: rgba(30, 27, 56, 0.45);
+  --sky-tag-glass: rgba(255, 255, 255, 0.18);
+  --sky-border: rgba(255, 255, 255, 0.22);
+  --sky-shadow: 0 12px 36px rgba(20, 14, 42, 0.24);
 }
 
-.text-gradient-futuristic {
-  background: linear-gradient(115deg, #f8fafc 10%, #38bdf8 48%, #818cf8 78%, #c084fc 100%);
+.sky-app[data-sky='rain'] {
+  --theme-blend: 0;
+  --sky-top: #111b2a;
+  --sky-bottom: #263649;
+  --sky-ink: #f2f6fb;
+  --sky-secondary: #b7c6d7;
+  --sky-glass: rgba(255, 255, 255, 0.1);
+  --sky-panel-glass: rgba(17, 27, 42, 0.56);
+  --sky-tag-glass: rgba(255, 255, 255, 0.12);
+  --sky-border: rgba(255, 255, 255, 0.16);
+  --sky-shadow: 0 12px 36px rgba(8, 14, 24, 0.34);
+}
+
+.living-sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  transition: background 0.7s ease-out;
+}
+
+.sky-glass-card {
+  background: var(--sky-panel-glass);
+  background-image: var(--sky-glass-reflection);
+  border: 1px solid var(--sky-border);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), var(--sky-shadow);
+}
+
+.sky-pill {
+  background: var(--sky-glass);
+  background-image: var(--sky-glass-reflection);
+  color: var(--sky-ink);
+  border: 1px solid var(--sky-border);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(16, 35, 50, 0.12);
+  border-radius: 999px;
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+}
+
+.sky-pill:hover {
+  transform: translateY(-1px);
+}
+
+.sky-pill-primary {
+  background: var(--sky-ink);
+  color: var(--sky-top);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(16, 35, 50, 0.18);
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+}
+
+.sky-pill-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.sky-inline-tag {
+  background: var(--sky-tag-glass);
+  border: 1px solid var(--sky-border);
+  color: var(--sky-ink);
+  border-radius: 8px;
+  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: baseline;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.sky-inline-tag:hover {
+  transform: translateY(-1px);
+}
+
+/* Logo Glint (like thoufik.space sky-logo-glint) */
+@keyframes skyLogoGlint {
+  0%, 18%, 25%, 100% {
+    opacity: 0;
+    transform: scale(0.25) rotate(35deg);
+  }
+  20.5% {
+    opacity: 0.95;
+    transform: scale(1) rotate(35deg);
+  }
+  22.5% {
+    opacity: 0.35;
+    transform: scale(0.65) rotate(35deg);
+  }
+}
+
+.sky-hero-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sky-hero-logo::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 0 1.5px, rgba(255, 255, 255, 0.85) 2.5px, transparent 5px),
+    linear-gradient(90deg, transparent 45%, rgba(255, 255, 255, 0.9) 50%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, rgba(255, 255, 255, 0.9) 50%, transparent 55%);
+  animation: skyLogoGlint 9s ease-in-out infinite;
+}
+
+/* Swap Arrow Micro-interaction (like thoufik.space sky-swap) */
+.sky-swap {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.sky-swap > span {
+  grid-area: 1 / 1;
+  display: flex;
+  transition: transform 0.32s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.32s;
+}
+
+.sky-swap-b {
+  opacity: 0;
+  transform: translateX(-18px);
+}
+
+.sky-talk-btn:hover .sky-swap-a {
+  opacity: 0;
+  transform: translateX(18px);
+}
+
+.sky-talk-btn:hover .sky-swap-b {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Changing gradient phrase */
+.sky-changing-phrase {
+  background: linear-gradient(110deg, #93c5fd 0%, #f3deef 48%, #f2b6dd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* ==============================
-   Reduced Motion Accessibility
-   ============================== */
+.sky-app[data-sky='day'] .sky-changing-phrase {
+  background: linear-gradient(110deg, #1d4ed8 0%, #6d28d9 52%, #be185d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visitor online pulse dot */
+@keyframes skyVisitorWave {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.7);
+  }
+}
+
+.sky-visitors-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+
+.sky-visitors-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.65), transparent 70%);
+  animation: skyVisitorWave 2.4s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-mesh-slow,
-  .animate-mesh-reverse,
-  .animate-pulse-aura,
-  .animate-spin-slow,
-  .animate-spin-reverse,
-  .animate-float-gentle,
-  .animate-trail-x,
-  .animate-trail-y,
-  .cube-3d,
-  .orbit-ring-3D,
-  .orbit-ring-3d {
+  .sky-hero-logo::after,
+  .sky-visitors-dot::after {
     animation: none !important;
   }
-}
-
-.reduce-motion * {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  .sky-swap > span {
+    transition: none !important;
+  }
 }

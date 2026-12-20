@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
-import { CloudRain, MoonStar, Sparkles } from 'lucide-react';
+import { ChevronDown, CloudRain, MoonStar, Sun, Sunrise } from 'lucide-react';
 
-const MODES = [
-  { id: 'aurora', label: 'Aurora', icon: Sparkles },
-  { id: 'rain', label: 'Rain', icon: CloudRain },
-  { id: 'clear', label: 'Clear', icon: MoonStar },
+const SKY_MODES = [
+  { id: 'night', label: 'Night', temp: 'Aurora', icon: MoonStar },
+  { id: 'dawn', label: 'Dawn', temp: 'Twilight', icon: Sunrise },
+  { id: 'day', label: 'Day', temp: 'Clear', icon: Sun },
+  { id: 'rain', label: 'Rain', temp: 'Showers', icon: CloudRain },
 ];
 
 /**
- * Signature thoufik.space-inspired bottom edge-fade blur + floating atmosphere switcher dock.
+ * thoufik.space-inspired top-right expandable weather/sky chip + bottom edge-fade blur.
  */
 export default function AtmosphereDock({ mode, onChangeMode, hideEdgeFade = false }) {
   const [atBottom, setAtBottom] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const checkScroll = () => {
@@ -24,18 +26,21 @@ export default function AtmosphereDock({ mode, onChangeMode, hideEdgeFade = fals
     return () => window.removeEventListener('scroll', checkScroll);
   }, []);
 
+  const current = SKY_MODES.find((m) => m.id === mode) || SKY_MODES[0];
+  const CurrentIcon = current.icon;
+
   return (
     <>
-      {/* Bottom Edge-Fade Blur (like thoufik.space edge-fade--bottom) */}
+      {/* Bottom Edge-Fade Blur */}
       {!hideEdgeFade && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed bottom-0 left-0 right-0 z-30 h-20 transition-opacity duration-300 ${
+          className={`pointer-events-none fixed bottom-0 left-0 right-0 z-30 h-24 transition-opacity duration-300 ${
             atBottom ? 'opacity-0' : 'opacity-100'
           }`}
         >
           <div
-            className="absolute inset-0 backdrop-blur-[10px]"
+            className="absolute inset-0 backdrop-blur-[12px]"
             style={{
               maskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)',
               WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)',
@@ -44,39 +49,63 @@ export default function AtmosphereDock({ mode, onChangeMode, hideEdgeFade = fals
           <div
             className="absolute inset-0"
             style={{
-              background:
-                'linear-gradient(to top, rgba(4, 8, 20, 0.72) 0%, rgba(4, 8, 20, 0) 100%)',
+              background: 'linear-gradient(to top, var(--sky-bottom) 0%, transparent 100%)',
+              opacity: 0.48,
             }}
           />
         </div>
       )}
 
-      {/* Floating Glass Atmosphere Switcher Dock */}
-      <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
-        <div
-          role="group"
-          aria-label="Atmosphere mode"
-          className="flex items-center gap-1 rounded-full border border-white/15 bg-[#060B1A]/80 p-1 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.75)] backdrop-blur-xl"
-        >
-          {MODES.map((m) => {
-            const Icon = m.icon;
-            const active = mode === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => onChangeMode(m.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-200 ${
-                  active
-                    ? 'border border-cyan-400/40 bg-gradient-to-r from-cyan-500/25 via-blue-500/20 to-violet-500/25 text-white shadow-[0_0_16px_-4px_rgba(56,189,248,0.55)]'
-                    : 'border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200'
-                }`}
-              >
-                <Icon className={`h-3 w-3 ${active ? 'text-cyan-300' : ''}`} />
-                <span>{m.label}</span>
-              </button>
-            );
-          })}
+      {/* Top-Right Living Sky Weather Chip (like thoufik.space .sky-environment) */}
+      <div className="fixed right-4 top-4 z-40 sm:right-8 sm:top-6">
+        <div className="relative flex flex-col items-end">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label="Switch sky atmosphere"
+            className="sky-pill inline-flex h-11 items-center gap-2 px-4 text-xs font-medium sm:h-12 sm:text-sm"
+          >
+            <CurrentIcon className="h-4 w-4 shrink-0" />
+            <span>{current.label}</span>
+            <span className="hidden opacity-50 sm:inline">•</span>
+            <span className="hidden opacity-75 sm:inline">{current.temp}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${
+                open ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {open && (
+            <div className="sky-glass-card mt-2 w-44 overflow-hidden rounded-2xl p-1.5">
+              {SKY_MODES.map((m) => {
+                const Icon = m.icon;
+                const active = mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      onChangeMode(m.id);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition ${
+                      active
+                        ? 'bg-white/15 font-semibold'
+                        : 'opacity-80 hover:bg-white/10 hover:opacity-100'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{m.label}</span>
+                    </span>
+                    <span className="text-[11px] opacity-65">{m.temp}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </>
