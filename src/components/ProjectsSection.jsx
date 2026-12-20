@@ -173,7 +173,7 @@ export default function ProjectsSection({ reducedMotion }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="sky-glass-card relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
+              className="sky-modal-card relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
             >
               <button
                 type="button"

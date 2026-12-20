@@ -146,17 +146,14 @@ export default function PlayCanvas() {
         dragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
-      {/* Subtle architectural dot backdrop */}
-      <div aria-hidden="true" className="bg-micro-dots pointer-events-none absolute inset-0 opacity-30" />
-
       {/* Center Drag Prompt (fades out once user starts dragging, like thoufik.space) */}
       <div
         className={`pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 text-center transition-opacity duration-500 ${
           hasDragged ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <div className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-200">
-          <Move className="h-3.5 w-3.5 text-cyan-300" />
+        <div className="sky-pill inline-flex items-center gap-2 px-4 py-2 text-xs font-medium">
+          <Move className="h-3.5 w-3.5" />
           <span>Drag anywhere to explore • Click a tile to inspect</span>
         </div>
       </div>
@@ -169,9 +166,9 @@ export default function PlayCanvas() {
             setPan({ x: 0, y: 0 });
             setHasDragged(false);
           }}
-          className="glass-pill fixed bottom-5 left-5 z-40 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/45 hover:text-white"
+          className="sky-pill fixed bottom-5 left-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
         >
-          <RotateCcw className="h-3.5 w-3.5 text-cyan-300" />
+          <RotateCcw className="h-3.5 w-3.5" />
           <span>Center Canvas</span>
         </button>
       )}
@@ -239,7 +236,7 @@ export default function PlayCanvas() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative w-full max-w-lg overflow-hidden rounded-3xl p-4"
+              className="sky-modal-card relative w-full max-w-lg overflow-hidden rounded-3xl p-4"
             >
               <button
                 type="button"

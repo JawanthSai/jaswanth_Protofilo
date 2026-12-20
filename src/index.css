@@ -113,6 +113,19 @@
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), var(--sky-shadow);
 }
 
+.sky-modal-card {
+  background: rgba(13, 21, 38, 0.94);
+  color: var(--sky-ink);
+  border: 1px solid var(--sky-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.sky-app[data-sky='day'] .sky-modal-card {
+  background: rgba(255, 255, 255, 0.94);
+}
+
 .sky-pill {
   background: var(--sky-glass);
   background-image: var(--sky-glass-reflection);

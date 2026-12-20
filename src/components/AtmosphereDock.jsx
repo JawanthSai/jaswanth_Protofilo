@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, CloudRain, MoonStar, Sun, Sunrise } from 'lucide-react';
 
 const SKY_MODES = [
-  { id: 'night', label: 'Night', temp: 'Aurora', icon: MoonStar },
+  { id: 'day', label: 'Day', temp: 'Clear Sky', icon: Sun },
   { id: 'dawn', label: 'Dawn', temp: 'Twilight', icon: Sunrise },
-  { id: 'day', label: 'Day', temp: 'Clear', icon: Sun },
+  { id: 'night', label: 'Night', temp: 'Aurora', icon: MoonStar },
   { id: 'rain', label: 'Rain', temp: 'Showers', icon: CloudRain },
 ];
 
 /**
  * thoufik.space-inspired top-right expandable weather/sky chip + bottom edge-fade blur.
  */
-export default function AtmosphereDock({ mode, onChangeMode, hideEdgeFade = false }) {
+export default function AtmosphereDock({ mode = 'day', onChangeMode, hideEdgeFade = false }) {
   const [atBottom, setAtBottom] = useState(false);
   const [open, setOpen] = useState(false);
 

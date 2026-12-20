@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Full-screen Living Sky engine inspired directly by thoufik.space:
- * Supports 4 atmospheric skies:
- * - 'night': Deep starry cosmos + soft flowing aurora ribbons
- * - 'dawn': Warm twilight rose-indigo horizon + gentle drifting clouds
- * - 'day': Crisp bright blue sky + sunlit drifting layered clouds
- * - 'rain': Moody storm sky + depth-layered slanted rain streaks + subtle lightning flash
+ * Full-screen Living Sky engine modeled on thoufik.space:
+ * - 'day': Soft steel-blue sky (#4c82b4 -> #d9e1db) with layered drifting sunlit clouds
+ * - 'dawn': Twilight rose-indigo sky with warm sunlit cloud puffs
+ * - 'night': Starry night sky with gentle aurora curtains
+ * - 'rain': Overcast storm sky with slanted depth-layered rain streaks
  */
-export default function AtmosphericSky({ mode = 'night', reducedMotion }) {
+export default function AtmosphericSky({ mode = 'day', reducedMotion }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -21,10 +20,10 @@ export default function AtmosphericSky({ mode = 'night', reducedMotion }) {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let stars = [];
-    let clouds = [];
+    let cloudClusters = [];
     let raindrops = [];
     let flashAlpha = 0;
-    let nextFlashAt = performance.now() + 6500;
+    let nextFlashAt = performance.now() + 7000;
 
     const isMobile = () => window.innerWidth < 768;
 
@@ -38,15 +37,24 @@ export default function AtmosphericSky({ mode = 'night', reducedMotion }) {
         speed: Math.random() * 0.015 + 0.005,
       }));
 
-      const cloudCount = isMobile() ? 6 : 11;
-      clouds = Array.from({ length: cloudCount }, (_, i) => ({
-        x: Math.random() * (width + 400) - 200,
-        y: height * (0.08 + (i % 5) * 0.14) + Math.random() * 40,
-        rx: (isMobile() ? 130 : 210) + Math.random() * 160,
-        ry: (isMobile() ? 42 : 68) + Math.random() * 35,
-        speed: (0.14 + Math.random() * 0.22) * (i % 2 === 0 ? 1 : 0.7),
-        alpha: 0.18 + Math.random() * 0.18,
-      }));
+      // Multi-lobe organic cloud clusters for realistic soft depth
+      const clusterCount = isMobile() ? 7 : 13;
+      cloudClusters = Array.from({ length: clusterCount }, (_, i) => {
+        const scale = (isMobile() ? 0.65 : 1) * (0.75 + Math.random() * 0.65);
+        const lobes = Array.from({ length: 4 }, (_, l) => ({
+          ox: (l - 1.5) * 58 * scale + (Math.random() - 0.5) * 28,
+          oy: (Math.random() - 0.5) * 26 * scale,
+          rx: (85 + Math.random() * 55) * scale,
+          ry: (40 + Math.random() * 24) * scale,
+          alpha: 0.22 + Math.random() * 0.22,
+        }));
+        return {
+          x: Math.random() * (width + 500) - 250,
+          y: height * (0.08 + (i % 5) * 0.14) + (Math.random() - 0.5) * 35,
+          speed: (0.12 + Math.random() * 0.18) * (i % 2 === 0 ? 1 : 0.75),
+          lobes,
+        };
+      });
 
       const rainCount = isMobile() ? 55 : 120;
       raindrops = Array.from({ length: rainCount }, (_, i) => {
@@ -76,27 +84,32 @@ export default function AtmosphericSky({ mode = 'night', reducedMotion }) {
     };
 
     const drawClouds = (tintRgb, alphaScale = 1) => {
-      for (let i = 0; i < clouds.length; i++) {
-        const c = clouds[i];
+      for (let i = 0; i < cloudClusters.length; i++) {
+        const c = cloudClusters[i];
         if (!reducedMotion) {
           c.x += c.speed;
-          if (c.x - c.rx > width + 80) {
-            c.x = -c.rx - 80;
+          if (c.x > width + 320) {
+            c.x = -320;
           }
         }
-        const grad = ctx.createRadialGradient(c.x, c.y, c.rx * 0.1, c.x, c.y, c.rx);
-        grad.addColorStop(0, `rgba(${tintRgb}, ${(c.alpha * alphaScale).toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${tintRgb}, ${(c.alpha * 0.45 * alphaScale).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${tintRgb}, 0)`);
+        for (let l = 0; l < c.lobes.length; l++) {
+          const lobe = c.lobes[l];
+          const cx = c.x + lobe.ox;
+          const cy = c.y + lobe.oy;
+          const grad = ctx.createRadialGradient(cx, cy, lobe.rx * 0.08, cx, cy, lobe.rx);
+          grad.addColorStop(0, `rgba(${tintRgb}, ${Math.min(1, lobe.alpha * alphaScale).toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(${tintRgb}, ${Math.min(1, lobe.alpha * 0.45 * alphaScale).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${tintRgb}, 0)`);
 
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.scale(1, c.ry / c.rx);
-        ctx.beginPath();
-        ctx.arc(0, 0, c.rx, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, lobe.ry / lobe.rx);
+          ctx.beginPath();
+          ctx.arc(0, 0, lobe.rx, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+        }
       }
     };
 
@@ -181,13 +194,13 @@ export default function AtmosphericSky({ mode = 'night', reducedMotion }) {
         }
       }
 
-      if (mode === 'night') {
-        drawAurora(t);
-        drawClouds('125, 165, 225', 0.25);
+      if (mode === 'day') {
+        drawClouds('255, 255, 255', 1.35);
       } else if (mode === 'dawn') {
-        drawClouds('248, 214, 228', 0.72);
-      } else if (mode === 'day') {
-        drawClouds('255, 255, 255', 1.25);
+        drawClouds('250, 218, 230', 0.8);
+      } else if (mode === 'night') {
+        drawAurora(t);
+        drawClouds('135, 175, 230', 0.25);
       } else if (mode === 'rain') {
         drawClouds('148, 173, 201', 0.45);
         drawRain(now);

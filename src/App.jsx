@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import AtmosphericSky from './components/AtmosphericSky';
 import AtmosphereDock from './components/AtmosphereDock';
-import MouseGlow from './components/MouseGlow';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -18,7 +17,7 @@ export default function App() {
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false
   );
-  const [skyMode, setSkyMode] = useState('night');
+  const [skyMode, setSkyMode] = useState('day');
   const [viewMode, setViewMode] = useState('portfolio');
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -32,11 +31,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
       <div className="sky-app" data-sky={skyMode}>
-        {/* Full-screen Living Sky (Night Aurora / Dawn / Day Clouds / Rain) */}
+        {/* Pure Living Sky (Day Clouds / Dawn / Night Aurora / Rain) — no dark tech grid */}
         <AtmosphericSky mode={skyMode} reducedMotion={reducedMotion} />
-
-        {/* Desktop-only Mouse-Following Reflective Spotlight & Trail */}
-        <MouseGlow reducedMotion={reducedMotion} />
 
         {/* Floating Top-Left Tab Pill Switcher (Work | About | Experience | Canvas) */}
         <Navbar
@@ -55,7 +51,7 @@ export default function App() {
           hideEdgeFade={viewMode === 'canvas'}
         />
 
-        {/* Main Content: Centered 716px Editorial Flow or Draggable Canvas */}
+        {/* Main Content: Centered 748px Editorial Flow or Draggable Canvas */}
         {viewMode === 'canvas' ? (
           <PlayCanvas />
         ) : (

@@ -165,7 +165,7 @@ export default function ContactSection({ reducedMotion, contactOpen, setContactO
         )}
       </motion.div>
 
-      <div className="mt-10 flex flex-col items-center justify-between gap-2 text-xs opacity-65 sm:flex-row">
+      <div className="mt-10 flex flex-col items-center justify-between gap-2 text-xs opacity-75 sm:flex-row">
         <p>
           &copy; {CURRENT_YEAR} {PROFILE.fullName}.
         </p>
